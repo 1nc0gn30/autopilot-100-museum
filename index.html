@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The 100-Site Hall — Season 3 Finale | #100 AI Autopilot Edition</title>
+<meta name="description" content="Walkable obsidian-ivory 3D Three.js museum uniting all 99 preceding websites from 100 Websites in 30 Days: AI Autopilot Edition (Gemini Helium) with instanced glass plaques, category filters, host badges, and real build logs.">
+<link rel="canonical" href="https://1nc0gn30.github.io/autopilot-100-museum/">
+<meta name="theme-color" content="#0d0c0b">
+
+<!-- OpenGraph -->
+<meta property="og:title" content="The 100-Site Hall — Season 3 Finale (#100)">
+<meta property="og:description" content="Day 30 capstone uniting every link, host badge, category filter, and Gemini Helium build log along a walkable obsidian-ivory vaulted 3D hallway.">
+<meta property="og:url" content="https://1nc0gn30.github.io/autopilot-100-museum/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.nealfrazier.tech/og-autopilot-100.png">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@1nc0gn30">
+<meta name="twitter:creator" content="@nealfraziertech">
+<meta name="twitter:title" content="The 100-Site Hall — Season 3 Finale (#100)">
+<meta name="twitter:description" content="Walk all 99 sites of 100 Websites in 30 Days inside a single obsidian-ivory Three.js vaulted gallery with instanced glass plaques.">
+<meta name="twitter:image" content="https://www.nealfrazier.tech/og-autopilot-100.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+<!-- Schema.org JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Season 3 Finale: The 100-Site Hall (#100)",
+      "url": "https://1nc0gn30.github.io/autopilot-100-museum/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web Browser (WebGL)",
+      "description": "Walkable 3D obsidian-ivory vaulted museum corridor built with Three.js and instanced glass plaques, showcasing all 99 preceding websites from 100 Websites in 30 Days: AI Autopilot Edition.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Neal Frazier Tech",
+        "url": "https://www.nealfrazier.tech/autopilot-100"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I navigate the 3D 100-Site Hall?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scroll or use W/S/Up/Down keys to walk forward and backward through the vaulted hallway, drag to look around, click any glass plaque to glide to it and inspect its full build log, or toggle the Auto-Tour and Catalog Grid modes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is every link and Gemini Helium build log real?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All 100 entries, URLs, repositories, categories, host badges, byte sizes, timestamps, and build durations are embedded directly from the live autopilot-100-queue.json manifest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the museum free and does it run client-side?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The 100-Site Hall is 100% free, open-access, and runs completely client-side in your browser with no backend dependencies or paywalls."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --obsidian: #0c0b0a;
+    --obsidian-2: #141210;
+    --obsidian-panel: rgba(16, 14, 12, 0.84);
+    --ivory: #f2ece1;
+    --ivory-dim: rgba(242, 236, 225, 0.68);
+    --ivory-faint: rgba(242, 236, 225, 0.14);
+    --brass: #c9a96e;
+    --brass-bright: #e4c78d;
+    --border: rgba(242, 236, 225, 0.16);
+    --border-brass: rgba(201, 169, 110, 0.42);
+    --radius: 10px;
+    --font-display: 'Syne', sans-serif;
+    --font-sans: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bot: env(safe-area-inset-bottom, 0px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  button, input, select, a {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  /* 3D Canvas Layer */
+  #hall-canvas-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(ellipse at 50% 42%, #1d1a16 0%, #0d0c0b 65%, #070605 100%);
+    touch-action: none;
+  }
+  #hall-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  #hall-canvas:active { cursor: grabbing; }
+  #hall-canvas.pointer-plaque { cursor: pointer; }
+
+  /* Subtle Architectural Vignette */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, transparent 48%, rgba(6, 5, 4, 0.62) 100%),
+      linear-gradient(180deg, rgba(10, 9, 8, 0.72) 0%, transparent 18%, transparent 78%, rgba(10, 9, 8, 0.88) 100%);
+  }
+
+  /* Top Header HUD */
+  .hud-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    padding: calc(10px + var(--safe-top)) 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(180deg, rgba(12, 11, 10, 0.92) 0%, rgba(12, 11, 10, 0.45) 75%, transparent 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(242, 236, 225, 0.08);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid var(--border-brass);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, rgba(201, 169, 110, 0.16), rgba(12, 11, 10, 0.9));
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brass-bright);
+    letter-spacing: 0.04em;
+  }
+  .brand-text { min-width: 0; }
+  .brand-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(14px, 2vw, 19px);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    margin: 2px 0 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ivory-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mode-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(20, 18, 16, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .mode-tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ivory-dim);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 12px;
+    min-height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .mode-tab:hover { color: var(--ivory); }
+  .mode-tab[aria-pressed="true"] {
+    background: var(--ivory);
+    color: var(--obsidian);
+    font-weight: 600;
+  }
+
+  .hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-icon, .btn-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(20, 18, 16, 0.85);
+    color: var(--ivory);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .btn-icon { width: 38px; padding: 0; }
+  .btn-pill:hover, .btn-icon:hover {
+    border-color: var(--brass);
+    color: var(--brass-bright);
+  }
+  .btn-pill.active {
+    background: rgba(201, 169, 110, 0.18);
+    border-color: var(--brass-bright);
+    color: var(--brass-bright);
+  }
+  .btn-coffee {
+    border-color: rgba(201, 169, 110, 0.5);
+    color: var(--brass-bright);
+  }
+
+  /* Filter Strip */
+  .filter-bar {
+    position: fixed;
+    top: calc(64px + var(--safe-top));
+    left: 16px;
+    right: 16px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 0 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  .search-wrap {
+    position: relative;
+    flex: 0 0 auto;
+    width: 170px;
+  }
+  .search-input {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px 0 28px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(14, 13, 11, 0.88);
+    color: var(--ivory);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--brass); }
+  .search-input::placeholder { color: rgba(242, 236, 225, 0.45); }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    stroke: var(--ivory-dim);
+    pointer-events: none;
+  }
+
+  .host-select {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(14, 13, 11, 0.9);
+    color: var(--ivory);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .cat-chips {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .cat-chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(14, 13, 11, 0.82);
+    color: var(--ivory-dim);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .cat-chip:hover { color: var(--ivory); border-color: rgba(242, 236, 225, 0.35); }
+  .cat-chip.active {
+    background: rgba(242, 236, 225, 0.12);
+    border-color: var(--chip-color, var(--ivory));
+    color: var(--ivory);
+  }
+  .cat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--chip-color, var(--ivory));
+    flex-shrink: 0;
+  }
+
+  /* Hover Plaque Label (subtle floating readout in 3D view) */
+  #hover-readout {
+    position: fixed;
+    left: 50%;
+    top: calc(116px + var(--safe-top));
+    transform: translateX(-50%);
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    background: rgba(12, 11, 10, 0.9);
+    border: 1px solid var(--border-brass);
+    border-radius: 999px;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    backdrop-filter: blur(8px);
+    max-width: calc(100vw - 32px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #hover-readout.show { opacity: 1; }
+  .hr-id { color: var(--brass-bright); font-weight: 600; }
+  .hr-name { color: var(--ivory); font-family: var(--font-sans); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .hr-host { color: var(--ivory-dim); font-size: 10px; }
+
+  /* Center Entry Hint */
+  #walk-hint {
+    position: fixed;
+    left: 50%;
+    bottom: calc(120px + var(--safe-bot));
+    transform: translateX(-50%);
+    z-index: 15;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(242, 236, 225, 0.14);
+    background: rgba(12, 11, 10, 0.72);
+    backdrop-filter: blur(6px);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+    transition: opacity 0.6s ease;
+    white-space: nowrap;
+  }
+  #walk-hint.hide { opacity: 0; }
+  .kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--ivory);
+    font-size: 9px;
+  }
+
+  /* Bottom Navigation Scrubber + Footer */
+  .hud-bottom {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    padding: 10px 16px calc(8px + var(--safe-bot));
+    background: linear-gradient(0deg, rgba(12, 11, 10, 0.96) 0%, rgba(12, 11, 10, 0.76) 72%, transparent 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(242, 236, 225, 0.08);
+  }
+
+  .scrubber-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 1200px;
+    margin: 0 auto 6px;
+  }
+  .step-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .step-btn {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(20, 18, 16, 0.9);
+    color: var(--ivory);
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: border-color 0.18s, color 0.18s;
+  }
+  .step-btn:hover { border-color: var(--brass); color: var(--brass-bright); }
+
+  .rail-wrap {
+    position: relative;
+    flex: 1;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+    min-width: 0;
+  }
+  .rail-track {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(242, 236, 225, 0.14);
+  }
+  .rail-ticks {
+    position: absolute;
+    inset: -8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .rail-tick {
+    width: 2px;
+    height: 8px;
+    border-radius: 1px;
+    background: var(--tick-color, rgba(242, 236, 225, 0.25));
+    opacity: 0.72;
+    transition: opacity 0.2s, height 0.2s;
+  }
+  .rail-tick.dim { opacity: 0.12; height: 4px; }
+  .rail-tick.match { opacity: 1; height: 12px; }
+  .rail-needle {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 12px;
+    height: 22px;
+    transform: translate(-50%, -50%);
+    border-radius: 3px;
+    background: var(--ivory);
+    border: 1px solid var(--obsidian);
+    box-shadow: 0 0 12px rgba(201, 169, 110, 0.75);
+    pointer-events: none;
+  }
+
+  .pos-readout {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--brass-bright);
+    min-width: 96px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .match-jump {
+    appearance: none;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-brass);
+    background: rgba(201, 169, 110, 0.14);
+    color: var(--brass-bright);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .match-jump:hover { background: rgba(201, 169, 110, 0.26); }
+
+  .site-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(242, 236, 225, 0.56);
+    letter-spacing: 0.04em;
+  }
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: var(--ivory-dim);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-links a:hover { color: var(--brass-bright); }
+
+  /* Exhibit Dossier Drawer (Right side on desktop, bottom sheet on mobile) */
+  #dossier {
+    position: fixed;
+    top: calc(112px + var(--safe-top));
+    right: 16px;
+    bottom: calc(96px + var(--safe-bot));
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+    background: rgba(14, 13, 11, 0.94);
+    border: 1px solid var(--border-brass);
+    border-radius: 14px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateX(calc(100% + 28px));
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  }
+  #dossier.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .dos-head {
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dos-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  .dos-num {
+    color: var(--brass-bright);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--ivory);
+  }
+  .badge-live {
+    border-color: rgba(126, 200, 138, 0.45);
+    color: #9ae0a4;
+    background: rgba(126, 200, 138, 0.1);
+  }
+  .dos-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .dos-close {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ivory-dim);
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+  }
+  .dos-close:hover { border-color: var(--ivory); color: var(--ivory); }
+
+  .dos-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dos-pitch {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ivory);
+  }
+  .dos-section {
+    padding: 11px 12px;
+    border: 1px solid rgba(242, 236, 225, 0.11);
+    border-radius: 10px;
+    background: rgba(242, 236, 225, 0.03);
+  }
+  .dos-label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 6px;
+  }
+  .dos-val {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ivory-dim);
+  }
+  .log-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .log-cell span {
+    display: block;
+    font-size: 9px;
+    color: rgba(242, 236, 225, 0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
+  }
+  .log-cell strong {
+    color: var(--ivory);
+    font-weight: 500;
+  }
+
+  .dos-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: rgba(10, 9, 8, 0.9);
+  }
+  .dos-cta-row {
+    display: flex;
+    gap: 8px;
+  }
+  .cta-primary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    border-radius: 10px;
+    background: var(--ivory);
+    color: var(--obsidian);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .cta-primary:hover { background: var(--brass-bright); }
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ivory);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .cta-secondary:hover { border-color: var(--brass); color: var(--brass-bright); }
+  .dos-nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .nav-exhibit-btn {
+    flex: 1;
+    min-height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(242, 236, 225, 0.04);
+    color: var(--ivory-dim);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .nav-exhibit-btn:hover { color: var(--ivory); border-color: var(--brass); }
+
+  /* Overlay Views: Catalog Grid & Build Telemetry */
+  .overlay-view {
+    position: fixed;
+    inset: 0;
+    z-index: 22;
+    padding: calc(116px + var(--safe-top)) 16px calc(92px + var(--safe-bot));
+    background: rgba(12, 11, 10, 0.96);
+    overflow-y: auto;
+    display: none;
+    backdrop-filter: blur(12px);
+  }
+  .overlay-view.active { display: block; }
+  .overlay-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .catalog-summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .catalog-summary h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+  }
+  .catalog-summary span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--brass-bright);
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .cat-card {
+    background: rgba(242, 236, 225, 0.03);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--card-accent, var(--brass));
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    cursor: pointer;
+    text-align: left;
+  }
+  .cat-card:hover {
+    transform: translateY(-2px);
+    background: rgba(242, 236, 225, 0.06);
+    border-color: var(--card-accent, var(--brass-bright));
+  }
+  .cc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ivory-dim);
+  }
+  .cc-id { color: var(--brass-bright); font-weight: 600; }
+  .cc-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ivory);
+  }
+  .cc-pitch {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ivory-dim);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .cc-meta {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(242, 236, 225, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: rgba(242, 236, 225, 0.6);
+  }
+
+  /* Telemetry / Build Log View */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: rgba(242, 236, 225, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 6px;
+  }
+  .kpi-num {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--ivory);
+  }
+  .kpi-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ivory-dim);
+    margin-top: 4px;
+  }
+
+  .charts-two {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .panel-box {
+    background: rgba(242, 236, 225, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .panel-box h3 {
+    margin: 0 0 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 44px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(242, 236, 225, 0.08);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+
+  .log-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  table.log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    min-width: 680px;
+  }
+  table.log-table th, table.log-table td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(242, 236, 225, 0.08);
+  }
+  table.log-table th {
+    position: sticky;
+    top: 0;
+    background: #171512;
+    color: var(--brass);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  table.log-table tbody tr {
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  table.log-table tbody tr:hover { background: rgba(242, 236, 225, 0.05); }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    left: 50%;
+    top: calc(116px + var(--safe-top));
+    transform: translate(-50%, -12px);
+    z-index: 60;
+    background: var(--ivory);
+    color: var(--obsidian);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Fallback notice if WebGL fails */
+  #webgl-fallback {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    place-items: center;
+    text-align: center;
+    padding: 24px;
+    background: var(--obsidian);
+  }
+  #webgl-fallback.show { display: grid; }
+
+  /* Responsive Tuning */
+  @media (max-width: 900px) {
+    .charts-two { grid-template-columns: 1fr; }
+    .btn-coffee .label-txt, #btn-tour .label-txt { display: none; }
+  }
+  @media (max-width: 680px) {
+    .hud-top { padding: calc(8px + var(--safe-top)) 10px 8px; gap: 6px; }
+    .brand-sub { display: none; }
+    .brand-mark { width: 34px; height: 34px; font-size: 10px; }
+    .mode-tab { padding: 0 9px; font-size: 10px; min-height: 40px; }
+    .btn-icon, .btn-pill { min-height: 40px; min-width: 40px; padding: 0 9px; }
+    .filter-bar { top: calc(58px + var(--safe-top)); left: 10px; right: 10px; }
+    .search-wrap { width: 136px; }
+    #dossier {
+      top: auto;
+      left: 8px;
+      right: 8px;
+      bottom: calc(88px + var(--safe-bot));
+      width: auto;
+      max-height: 62vh;
+      transform: translateY(calc(100% + 24px));
+    }
+    #dossier.open { transform: translateY(0); }
+    .pos-readout { display: none; }
+    #walk-hint { display: none; }
+    .site-footer { font-size: 9px; justify-content: center; text-align: center; gap: 6px; }
+    .bar-row { grid-template-columns: 118px 1fr 34px; font-size: 10px; }
+    .step-btn { width: 44px; height: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 3D Hallway Canvas -->
+<div id="hall-canvas-wrap">
+  <canvas id="hall-canvas" aria-label="Walkable 3D obsidian-ivory vaulted hallway showcasing all 99 preceding autopilot websites as instanced glass plaques"></canvas>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div id="webgl-fallback" role="alert">
+  <div>
+    <h2 style="font-family:var(--font-display);margin:0 0 8px;">WebGL Unavailable</h2>
+    <p style="color:var(--ivory-dim);max-width:420px;margin:0 auto 16px;">Your browser context does not expose WebGL. Use the Catalog Grid or Build Log tabs above to explore all 100 sites.</p>
+    <button class="cta-primary" style="padding:0 20px;" onclick="setView('grid')">Open 100-Site Catalog</button>
+  </div>
+</div>
+
+<!-- Top HUD -->
+<header class="hud-top">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">100</div>
+    <div class="brand-text">
+      <h1 class="brand-title">The 100-Site Hall</h1>
+      <p class="brand-sub">Season 3 Finale · Day 30 · Gemini Helium</p>
+    </div>
+  </div>
+
+  <nav class="mode-tabs" aria-label="Museum view mode">
+    <button class="mode-tab" data-view="hall" aria-pressed="true">3D Hall</button>
+    <button class="mode-tab" data-view="grid" aria-pressed="false">Index</button>
+    <button class="mode-tab" data-view="logs" aria-pressed="false">Build Log</button>
+  </nav>
+
+  <div class="hud-actions">
+    <button id="btn-tour" class="btn-pill" aria-pressed="false" title="Toggle cinematic auto-tour">
+      <span aria-hidden="true" id="tour-icon">▶</span>
+      <span class="label-txt">Tour</span>
+    </button>
+    <button id="btn-audio" class="btn-icon" aria-pressed="false" aria-label="Toggle subtle gallery acoustics" title="Toggle gallery acoustics">
+      <span id="audio-icon" aria-hidden="true">🔇</span>
+    </button>
+    <a class="btn-pill btn-coffee" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" aria-label="Buy Us a Coffee on Stripe">
+      <span aria-hidden="true">☕</span>
+      <span class="label-txt">Coffee</span>
+    </a>
+  </div>
+</header>
+
+<!-- Filter Strip -->
+<div class="filter-bar" role="region" aria-label="Filter exhibits by search, host, or category">
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="M21 21l-4.35-4.35"></path>
+    </svg>
+    <input id="search-input" class="search-input" type="search" placeholder="Search #001–100…" aria-label="Search sites by number, name, stack, or keyword">
+  </div>
+  <select id="host-filter" class="host-select" aria-label="Filter by hosting platform">
+    <option value="ALL">All Hosts (100)</option>
+    <option value="GitHub Pages">GitHub Pages</option>
+    <option value="Netlify">Netlify</option>
+    <option value="Firebase Hosting">Firebase Hosting</option>
+  </select>
+  <div id="cat-chips" class="cat-chips" role="group" aria-label="Category filter chips"></div>
+</div>
+
+<!-- Hover Readout -->
+<div id="hover-readout" aria-live="polite">
+  <span class="hr-id" id="hr-id">#001</span>
+  <span class="hr-name" id="hr-name">Site Name</span>
+  <span class="hr-host" id="hr-host">GitHub Pages</span>
+</div>
+
+<!-- Walk Hint -->
+<div id="walk-hint" aria-hidden="true">
+  <span><span class="kbd">Scroll</span> / <span class="kbd">W S</span> Walk</span>
+  <span><span class="kbd">Drag</span> Look</span>
+  <span><span class="kbd">Click</span> Inspect Plaque</span>
+</div>
+
+<!-- Toast -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Exhibit Dossier Drawer -->
+<aside id="dossier" aria-label="Selected exhibit dossier">
+  <div class="dos-head">
+    <div style="min-width:0;">
+      <div class="dos-kicker">
+        <span class="dos-num" id="dos-num">#001 · DAY 1</span>
+        <span class="badge" id="dos-cat">Category</span>
+        <span class="badge badge-live" id="dos-host">GitHub Pages</span>
+      </div>
+      <h2 class="dos-title" id="dos-title">Exhibit Title</h2>
+    </div>
+    <button class="dos-close" id="dos-close" aria-label="Close exhibit panel">×</button>
+  </div>
+  <div class="dos-body">
+    <p class="dos-pitch" id="dos-pitch"></p>
+    <div class="dos-section">
+      <p class="dos-label">Unique Mechanic</p>
+      <p class="dos-val" id="dos-mech"></p>
+    </div>
+    <div class="dos-section">
+      <p class="dos-label">Architecture &amp; Stack</p>
+      <p class="dos-val" id="dos-stack" style="font-family:var(--font-mono);font-size:11.5px;color:var(--ivory);"></p>
+    </div>
+    <div class="dos-section">
+      <p class="dos-label">Gemini Helium Build Log</p>
+      <div class="log-grid">
+        <div class="log-cell"><span>Model</span><strong id="dos-model">—</strong></div>
+        <div class="log-cell"><span>Status</span><strong id="dos-status">—</strong></div>
+        <div class="log-cell"><span>Bundle Size</span><strong id="dos-size">—</strong></div>
+        <div class="log-cell"><span>Build Time</span><strong id="dos-dur">—</strong></div>
+        <div class="log-cell" style="grid-column:1 / -1;"><span>Completed (UTC)</span><strong id="dos-time">—</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="dos-foot">
+    <div class="dos-cta-row">
+      <a class="cta-primary" id="dos-live" href="#" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>
+      <a class="cta-secondary" id="dos-repo" href="#" target="_blank" rel="noopener noreferrer">Repo</a>
+      <button class="cta-secondary" id="dos-copy" type="button" aria-label="Copy live URL">Copy</button>
+    </div>
+    <div class="dos-nav-row">
+      <button class="nav-exhibit-btn" id="dos-prev" type="button">← Previous</button>
+      <button class="nav-exhibit-btn" id="dos-next" type="button">Next →</button>
+    </div>
+  </div>
+</aside>
+
+<!-- Index / Catalog Grid Overlay -->
+<section id="view-grid" class="overlay-view" aria-label="100-Site Catalog Index">
+  <div class="overlay-inner">
+    <div class="catalog-summary">
+      <h2>Complete 100-Site Index</h2>
+      <span id="grid-count">100 / 100 Exhibits</span>
+    </div>
+    <div id="catalog-grid" class="catalog-grid"></div>
+  </div>
+</section>
+
+<!-- Build Log & Telemetry Overlay -->
+<section id="view-logs" class="overlay-view" aria-label="Gemini Helium Build Log and Telemetry">
+  <div class="overlay-inner">
+    <div class="catalog-summary">
+      <h2>Gemini Helium Build Log</h2>
+      <span>Season 3 Capstone · Verified Queue Manifest</span>
+    </div>
+    <div id="kpi-grid" class="kpi-grid"></div>
+    <div class="charts-two">
+      <div class="panel-box">
+        <h3>Exhibits by Category (100 Sites)</h3>
+        <div id="cat-bars"></div>
+      </div>
+      <div class="panel-box">
+        <h3>Distribution by Host Platform</h3>
+        <div id="host-bars"></div>
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+          <p class="dos-label" style="margin-bottom:6px;">Capstone Note</p>
+          <p class="dos-val" style="font-size:12px;">All 99 preceding sites line the vaulted obsidian-ivory corridor from entrance (#001 Subsea Cable Pulse) to the glowing brass oculus finale (#100 The 100-Site Hall). Click any row below to teleport straight to its glass plaque.</p>
+        </div>
+      </div>
+    </div>
+    <div class="log-table-wrap">
+      <table class="log-table" aria-label="Build manifest for all 100 sites">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Day</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Host</th>
+            <th>Size</th>
+            <th>Build</th>
+            <th>Completed</th>
+          </tr>
+        </thead>
+        <tbody id="log-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Bottom Scrubber & Footer -->
+<footer class="hud-bottom">
+  <div class="scrubber-row">
+    <div class="step-controls">
+      <button id="btn-step-back" class="step-btn" type="button" aria-label="Walk backward">‹</button>
+      <button id="btn-step-fwd" class="step-btn" type="button" aria-label="Walk forward">›</button>
+    </div>
+    <div class="rail-wrap" id="rail-wrap" role="slider" aria-label="Hallway position scrubber" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1" tabindex="0">
+      <div class="rail-track">
+        <div class="rail-ticks" id="rail-ticks"></div>
+        <div class="rail-needle" id="rail-needle"></div>
+      </div>
+    </div>
+    <div class="pos-readout" id="pos-readout">#001 / 100</div>
+    <button id="btn-next-match" class="match-jump" type="button" title="Jump to next matching exhibit">Match 99</button>
+  </div>
+  <div class="site-footer">
+    <span>Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform</span>
+    <div class="footer-links">
+      <a href="https://www.nealfrazier.tech/autopilot-100" target="_blank" rel="noopener noreferrer">autopilot-100</a>
+      <a href="https://x.com/nealfraziertech" target="_blank" rel="noopener noreferrer">@nealfraziertech</a>
+      <a href="https://github.com/1nc0gn30/autopilot-100-museum" target="_blank" rel="noopener noreferrer">Source</a>
+      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  // Canonical 100-Site Dataset from autopilot-100-queue.json
+  const SITES = [{"id":1,"d":1,"sl":"subsea-cable-pulse","n":"Subsea Cable Pulse","c":"Three.js & WebGL","h":"Netlify","u":"https://subsea-cable-pulse.netlify.app/","r":"https://github.com/1nc0gn30/subsea-cable-pulse","st":"Canvas 3D Spherical Globe + Great-Circle GLSL-style Pulses","m":"Interactive bathymetric globe tracing light pulses down 1800s telegraph & modern fiber trunks","p":"Follow real landing-station routes and click any trunk to inspect depth, cable ships, and repair windows.","s":"Live","bm":"day-1-launch","kb":null,"bt":null,"dur":null},{"id":2,"d":1,"sl":"captain-crunch-2600","n":"2600 Hz — The Blue Box Dossier","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/captain-crunch-2600/","r":"https://github.com/1nc0gn30/captain-crunch-2600","st":"Vanilla HTML + Web Audio MF Tone Synth","m":"Interactive museum dossier of single-frequency / multi-frequency trunk signaling (1957–1984)","p":"Press authentic in-band AT&T supervisor tones in Web Audio while reading the real Bell System technical bulletin history.","s":"Live","bm":"day-1-launch","kb":null,"bt":null,"dur":null},{"id":3,"d":1,"sl":"css-easing-scalpel","n":"Cubic Bezier Scalpel","c":"Hyper-Focused Tool","h":"Netlify","u":"https://bezier-scalpel.netlify.app/","r":"https://github.com/1nc0gn30/css-easing-scalpel","st":"HTML5 Canvas + Pure JavaScript RK4 Spring Solver","m":"Single-purpose curve comparator matching spring overshoot against exact CSS cubic-bezier & linear()","p":"Paste a target stiffness/damping pair and export an identical pure-CSS linear() string with zero JS runtime.","s":"Live","bm":"day-1-launch","kb":null,"bt":null,"dur":null},{"id":4,"d":2,"sl":"kinetic-brutalist-reel","n":"Frame 01–90: Kinetic Manifesto","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/kinetic-brutalist-reel/","r":"https://github.com/1nc0gn30/kinetic-brutalist-reel","st":"GSAP ScrollTrigger + SplitType + SVG Masks","m":"Scroll-scrubbed 90-frame editorial motion-edit poster with exact 24fps film-gate shutter ticks","p":"Turn scroll velocity into a cut-on-action title sequence with live timecode and aspect-ratio mattes.","s":"Live","bm":"gemini-helium-medium","kb":91.0,"bt":"2026-12-20 19:44","dur":123},{"id":5,"d":2,"sl":"moth-living-cursor","n":"Phototaxis Room","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/moth-living-cursor/","r":"https://github.com/1nc0gn30/moth-living-cursor","st":"Canvas 2D + Verlet Wing Solver","m":"Dark attic inhabited by 40 procedural moths that orbit, bump, and tire around your pointer lantern","p":"No buttons, no instructions — shake your cursor to scatter them, hold still and they land on the beam.","s":"Live","bm":"gemini-helium-medium","kb":46.1,"bt":"2026-12-20 20:13","dur":67},{"id":6,"d":2,"sl":"dns-wire-dissector","n":"DNS Wire Byte Dissector","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/dns-wire-dissector/","r":"https://github.com/1nc0gn30/dns-wire-dissector","st":"TypeScript + Uint8Array Parser","m":"Color-coded RFC 1035 packet builder showing compression pointers (0xC0) byte by byte","p":"Type any query or paste raw hex to highlight label lengths, transaction IDs, flags, and pointer loops.","s":"Live","bm":"gemini-helium-medium","kb":93.8,"bt":"2026-12-20 20:44","dur":117},{"id":7,"d":3,"sl":"cymatics-brass-plate","n":"Chladni Brass Plate","c":"Physics & Sound","h":"GitHub Pages","u":"https://1nc0gn30.github.io/cymatics-brass-plate/","r":"https://github.com/1nc0gn30/cymatics-brass-plate","st":"WebGPU Compute / Canvas + Web Audio API","m":"12,000 brass-dust particles settling onto eigenmode nodal lines of a square bowed plate","p":"Drag harmonic modes (n, m) and bow frequency to hear the pure resonant tone carve geometry into sand.","s":"Live","bm":"gemini-helium-medium","kb":83.6,"bt":"2026-12-20 21:14","dur":97},{"id":8,"d":3,"sl":"project-cybersyn-ops","n":"Cybersyn 1973 Opsroom","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/project-cybersyn-ops/","r":"https://github.com/1nc0gn30/project-cybersyn-ops","st":"SVG Blueprints + Pure CSS Grid","m":"Interactive archive of Stafford Beer & Gui Bonsiepe's hexagonal socialist cybernetics war room in Chile","p":"Inspect the seven fiberglass swivel chairs, telex network map, and algedonic warning buttons of 1973.","s":"Live","bm":"gemini-helium-medium","kb":105.7,"bt":"2026-12-20 21:44","dur":140},{"id":9,"d":3,"sl":"ferrofluid-monolith","n":"Ferrofluid Horizon","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/ferrofluid-monolith/","r":"https://github.com/1nc0gn30/ferrofluid-monolith","st":"Three.js + Raymarching SDF Fragment Shader","m":"Magnetic liquid spike basin reacting to virtual dipole poles dragged beneath a glass plinth","p":"Drop up to 4 invisible electromagnets and watch metallic ripples interfere in real time.","s":"Live","bm":"gemini-helium-medium","kb":81.4,"bt":"2026-12-20 22:14","dur":118},{"id":10,"d":4,"sl":"ipv4-exhaustion-clock","n":"IANA /8 Ledger","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/ipv4-exhaustion-clock/","r":"https://github.com/1nc0gn30/ipv4-exhaustion-clock","st":"D3 Treemap + Static IANA Registry JSON","m":"Interactive 256-block grid showing who actually owns every IPv4 /8 block since 1981","p":"Spot MIT, DoD, Apple, HP, and multicast reservations alongside their original RFC allocation notes.","s":"Live","bm":"gemini-helium-medium","kb":76.6,"bt":"2026-12-20 22:44","dur":102},{"id":11,"d":4,"sl":"receipt-poetry-printer","n":"Thermal Receipt Oracle","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/receipt-poetry-printer/","r":"https://github.com/1nc0gn30/receipt-poetry-printer","st":"HTML + Web Audio Stepper Motor + CSS Paper","m":"Infinite jagged thermal printer ejecting dry surrealist receipts with authentic tear perforations","p":"Hold the feed button for loud servo clicks and watch heat-fade ink age over 30 seconds.","s":"Live","bm":"gemini-helium-medium","kb":76.5,"bt":"2026-12-20 23:14","dur":94},{"id":12,"d":4,"sl":"woff2-table-xray","n":"SFNT Font Table X-Ray","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/woff2-table-xray/","r":"https://github.com/1nc0gn30/woff2-table-xray","st":"TypeScript + Binary DataView","m":"Drop any .ttf/.otf file to dissect OS/2, cmap, glyf, GSUB, and kern tables with exact byte offsets","p":"Instantly spot bloated glyph subsets, missing tabular figures, and unused OpenType features.","s":"Live","bm":"gemini-helium-medium","kb":141.5,"bt":"2026-12-20 23:45","dur":167},{"id":13,"d":5,"sl":"match-cut-atlas","n":"Match-Cut Rhythm Lab","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/autopilot-100-live/sites/match-cut-atlas/","r":"https://github.com/1nc0gn30/autopilot-100-live/tree/main/sites/match-cut-atlas","st":"Motion One + SVG Morph + Web Audio Click","m":"Interactive 12-cut showcase demonstrating eye-trace, J-cut, L-cut, and graphic-match transitions","p":"Slow playback down to 0.25× and toggle red eye-trace guides to study why cinematic cuts feel invisible.","s":"Live","bm":"gemini-helium-medium","kb":101.5,"bt":"2026-12-21 00:14","dur":119},{"id":14,"d":5,"sl":"tempest-van-eck-lab","n":"Van Eck PHREAK Radio","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/autopilot-100-live/sites/tempest-van-eck-lab/","r":"https://github.com/1nc0gn30/autopilot-100-live/tree/main/sites/tempest-van-eck-lab","st":"Canvas CRT Phosphor + Web Audio AM Static","m":"Declassified history of TEMPEST, Wim van Eck's 1985 CRT eavesdropping paper, and EM shielding","p":"Tune a simulated AM dial across historical raster scanlines and inspect NSA NACSIM 5000 timelines.","s":"Live","bm":"gemini-helium-medium","kb":96.0,"bt":"2026-12-21 00:44","dur":102},{"id":15,"d":5,"sl":"brutalist-elevator-panel","n":"Floor 13 — Concrete Lift","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/brutalist-elevator-panel/","r":"https://github.com/1nc0gn30/brutalist-elevator-panel","st":"Three.js + Web Audio Muzak Degrader","m":"Claustrophobic Soviet-era elevator panel where each floor opens a tiny animated keyhole world","p":"Press buttons with heavy relay clunks; between floors the hallway tape loops decay into reverb.","s":"Live","bm":"gemini-helium-medium","kb":89.3,"bt":"2026-12-21 01:14","dur":121},{"id":16,"d":5,"sl":"cron-human-timeline","n":"Crontab Collision Radar","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/cron-human-timeline/","r":"https://github.com/1nc0gn30/cron-human-timeline","st":"TypeScript + Canvas 24h Heatmap","m":"Paste up to 12 cron expressions and highlight exact minutes where thundering-herd spikes collide","p":"Find quieter staggered schedules in one click instead of launching 8 backup jobs at 00:00 UTC.","s":"Live","bm":"gemini-helium-medium","kb":100.1,"bt":"2026-12-21 01:44","dur":118},{"id":17,"d":6,"sl":"volumetric-fog-archive","n":"Cloud Chamber #04","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/volumetric-fog-archive/","r":"https://github.com/1nc0gn30/volumetric-fog-archive","st":"Three.js + Additive Trail Buffers","m":"Supersaturated alcohol vapor tank spawning alpha, beta, and muon condensation tracks","p":"Toggle a magnetic field to curve electrons into spirals while keeping heavy alpha streaks razor-straight.","s":"Live","bm":"gemini-helium-medium","kb":100.3,"bt":"2026-12-21 02:14","dur":132},{"id":18,"d":6,"sl":"tcp-handshake-microscope","n":"TCP State Machine Wall","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/tcp-handshake-microscope/","r":"https://github.com/1nc0gn30/tcp-handshake-microscope","st":"SVG Animated Wire Diagram + Pure JS","m":"Step manually through SYN, simultaneous open, RST injection, TIME_WAIT, and half-close leaks","p":"Click any packet mid-flight to drop, duplicate, or corrupt it and watch both sockets diverge.","s":"Live","bm":"gemini-helium-medium","kb":108.0,"bt":"2026-12-21 02:45","dur":180},{"id":19,"d":6,"sl":"french-decimal-time","n":"10-Hour Republican Clock","c":"Wildcard Lab","h":"GitHub Pages","u":"https://1nc0gn30.github.io/french-decimal-time/","r":"https://github.com/1nc0gn30/french-decimal-time","st":"SVG Dial + Pure JS Ephemeris","m":"Live mechanical watch running the 1793 French Revolutionary 10-hour, 100-minute, 100-second day","p":"Converts local solar noon, displays today's rural Sansculottides/season plant name, and chimes decimal hours.","s":"Live","bm":"gemini-helium-medium","kb":98.9,"bt":"2026-12-21 03:14","dur":125},{"id":20,"d":7,"sl":"kinetic-type-tunnel","n":"Baseline Shift Tunnel","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/kinetic-type-tunnel/","r":"https://github.com/1nc0gn30/kinetic-type-tunnel","st":"Variable Fonts + CSS 3D Perspective","m":"Variable-font weight/slant axes driven live by scroll speed and BPM metronome pulses","p":"Paste a 6-word manifesto and record a clean 15-second kinetic title loop in pure DOM.","s":"Live","bm":"gemini-helium-medium","kb":84.4,"bt":"2026-12-21 03:44","dur":96},{"id":21,"d":7,"sl":"numbers-stations-index","n":"Shortwave Conet Log","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/numbers-stations-index/","r":"https://github.com/1nc0gn30/numbers-stations-index","st":"Web Audio SSB Filter + JSON Archive","m":"Browsable field guide to real Cold War numbers stations (UVB-76, Lincolnshire Poacher, E07)","p":"Dial between carrier frequencies, hear realistic ionospheric fading, and read decoded scheduling tables.","s":"Live","bm":"gemini-helium-medium","kb":110.7,"bt":"2026-12-21 04:14","dur":129},{"id":22,"d":7,"sl":"svg-path-surgeon","n":"SVG Path Command Surgeon","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/svg-path-surgeon/","r":"https://github.com/1nc0gn30/svg-path-surgeon","st":"TypeScript + Custom SVG AST","m":"Explode any d=\"M...\" path into clickable commands with relative↔absolute conversion & precision rounding","p":"Drag individual Bezier handles directly while watching byte savings update per keystroke.","s":"Live","bm":"gemini-helium-medium","kb":98.1,"bt":"2026-12-21 04:44","dur":114},{"id":23,"d":8,"sl":"mycelium-colony-canvas","n":"Physarum Transit Solver","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/mycelium-colony-canvas/","r":"https://github.com/1nc0gn30/mycelium-colony-canvas","st":"WebGL Ping-Pong Shaders","m":"Slime-mold simulation that physically discovers minimum-spanning rail networks between clicked cities","p":"Drop food nodes anywhere on a dark plate and watch 80,000 yellow agents optimize the subway map.","s":"Live","bm":"gemini-helium-medium","kb":90.4,"bt":"2026-12-21 05:14","dur":119},{"id":24,"d":8,"sl":"pendulum-harmonograph","n":"Victorian Harmonograph","c":"Physics & Sound","h":"GitHub Pages","u":"https://1nc0gn30.github.io/pendulum-harmonograph/","r":"https://github.com/1nc0gn30/pendulum-harmonograph","st":"Canvas 2D High-DPI + RK4 Integrator","m":"Three-pendulum decaying drawing machine plotting fountain-pen ink curves with downloadable SVG","p":"Tune 3:2 fifths and 4:3 fourths to draw razor-fine guilloché certificates in real time.","s":"Live","bm":"gemini-helium-medium","kb":81.1,"bt":"2026-12-21 05:44","dur":96},{"id":25,"d":8,"sl":"x86-opcode-matrix","n":"1-Byte x86 Heatmap","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/x86-opcode-matrix/","r":"https://github.com/1nc0gn30/x86-opcode-matrix","st":"Static 16x16 Grid + Pure JS","m":"Complete 0x00–0xFF primary opcode map highlighting NOP sleds, privilege gates, and undocumented SALC","p":"Click any byte to inspect ModR/M encoding rules, legacy prefixes, and classic shellcode usage.","s":"Live","bm":"gemini-helium-medium","kb":122.0,"bt":"2026-12-21 06:15","dur":156},{"id":26,"d":8,"sl":"magnetic-tape-archive","n":"Delay-Line Memory 1949","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/magnetic-tape-archive/","r":"https://github.com/1nc0gn30/magnetic-tape-archive","st":"Canvas + Web Audio Ping Pulse","m":"Interactive model of mercury acoustic delay-line tubes storing bits as traveling sound waves","p":"Inject a 16-bit word into the mercury column and watch thermal drift break bit timing if you cool it.","s":"Live","bm":"gemini-helium-medium","kb":81.1,"bt":"2026-12-21 06:44","dur":99},{"id":27,"d":9,"sl":"isometric-brutal-courtyard","n":"Brutalist Rain Courtyard","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/isometric-brutal-courtyard/","r":"https://github.com/1nc0gn30/isometric-brutal-courtyard","st":"Three.js + Instanced Rain + Puddle Mirror","m":"Orthographic architectural diorama of raw concrete arches catching golden sunset reflections after rain","p":"Orbit silently, adjust sun azimuth from dawn to storm dusk, and hear spatial concrete rain drips.","s":"Live","bm":"gemini-helium-medium","kb":70.8,"bt":"2026-12-21 07:15","dur":176},{"id":28,"d":9,"sl":"border-radius-blob-lab","n":"Optical Corner Aligner","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/border-radius-blob-lab/","r":"https://github.com/1nc0gn30/border-radius-blob-lab","st":"Pure HTML/CSS + Live Nested Preview","m":"Concentric border-radius calculator enforcing outerRadius = innerRadius + padding + borderWidth","p":"Stops nested UI cards from looking subtly pinched with instant CSS variable & Tailwind output.","s":"Live","bm":"gemini-helium-medium","kb":81.8,"bt":"2026-12-21 07:44","dur":90},{"id":29,"d":9,"sl":"halftone-wipe-editorial","n":"Riso Print Cut Sequence","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/halftone-wipe-editorial/","r":"https://github.com/1nc0gn30/halftone-wipe-editorial","st":"SVG FeColorMatrix + Scroll Choreography","m":"Motion editorial site mimicking two-drum Risograph registration misalignments snapping into place","p":"Fluorescent pink and teal ink plates slide over raw newsprint as you scroll between story frames.","s":"Live","bm":"gemini-helium-medium","kb":88.9,"bt":"2026-12-21 08:14","dur":108},{"id":30,"d":10,"sl":"living-typewriter-ghost","n":"Marginalia Desk","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/living-typewriter-ghost/","r":"https://github.com/1nc0gn30/living-typewriter-ghost","st":"ContentEditable + SVG Red-Ink Animator","m":"Blank notebook where an unseen editor circles suspicious words and scribbles tiny footnotes while you pause","p":"Write anything and stop typing for two seconds — faint pencil annotations wake up around your prose.","s":"Live","bm":"gemini-helium-medium","kb":85.5,"bt":"2026-12-21 08:44","dur":133},{"id":31,"d":10,"sl":"morris-worm-1988","n":"11/02/1988 — The 99 Lines","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/morris-worm-1988/","r":"https://github.com/1nc0gn30/morris-worm-1988","st":"Timeline Scroller + Annotated Diagrams","m":"Minute-by-minute reconstruction of how fingerd, sendmail DEBUG, and rsh froze 10% of the early ARPANET","p":"Walk through MIT, Berkeley, and Cornell sysadmin logs without needing a single line of live exploit code.","s":"Live","bm":"gemini-helium-medium","kb":114.2,"bt":"2026-12-21 09:15","dur":182},{"id":32,"d":10,"sl":"tls-13-record-forge","n":"TLS 1.3 Key Schedule Lens","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/tls-13-record-forge/","r":"https://github.com/1nc0gn30/tls-13-record-forge","st":"Pure TypeScript + SVG Flow Tree","m":"Interactive RFC 8446 HKDF-Expand-Label diagram turning Early → Handshake → Master secrets into clear colors","p":"See why 1-RTT works and which exact fields remain unencrypted on the wire in ClientHello.","s":"Live","bm":"gemini-helium-medium","kb":93.4,"bt":"2026-12-21 09:44","dur":132},{"id":33,"d":11,"sl":"glass-caustics-pool","n":"Caustic Bathhouse","c":"Three.js & WebGL","h":"Firebase Hosting","u":"https://caustic-bathhouse.web.app","r":"https://github.com/1nc0gn30/glass-caustics-pool","st":"Three.js + Dual-Pass Water Refraction GLSL","m":"Tiled shallow Roman pool casting razor-sharp dancing sunlight caustics across submerged marble","p":"Tap the water surface to send slow concentric waves echoing off every stone wall.","s":"Live","bm":"gemini-helium-medium","kb":null,"bt":null,"dur":null},{"id":34,"d":11,"sl":"polyrhythm-pendulum-arc","n":"Euler Polyrhythm Arc","c":"Physics & Sound","h":"GitHub Pages","u":"https://1nc0gn30.github.io/polyrhythm-pendulum-arc/","r":"https://github.com/1nc0gn30/polyrhythm-pendulum-arc","st":"Canvas 2D + Web Audio Kalimba Synth","m":"16 nested semicircular arcs whose beads drift in and out of hypnotic unison every 60 seconds","p":"Toggle pentatonic, Hirajoshi, or Dorian tunings and watch pure mathematics compose ambient music.","s":"Live","bm":"gemini-helium-medium","kb":74.8,"bt":"2026-12-21 10:45","dur":168},{"id":35,"d":11,"sl":"cidr-carver","n":"CIDR Subnet Carver","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/cidr-carver/","r":"https://github.com/1nc0gn30/cidr-carver","st":"Pure TypeScript + Visual Bit Bar","m":"Interactive binary splitter carving VPC/VLAN blocks with zero overlapping ranges or wasted hosts","p":"Drag a visual divider bar to split /16 into exact subnets and export Terraform or JSON immediately.","s":"Live","bm":"gemini-helium-medium","kb":98.1,"bt":"2026-12-21 11:14","dur":104},{"id":36,"d":11,"sl":"xerox-alto-1973-story","n":"PARC Alto — 1973 Files","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/xerox-alto-1973-story/","r":"https://github.com/1nc0gn30/xerox-alto-1973-story","st":"CSS Vertical CRT + Pure HTML","m":"Portrait 606×808 bitmap chronicle of Smalltalk, Bravo, Ethernet's first sketch, and the three-button mouse","p":"Presented in the Alto's exact portrait aspect ratio with authentic 1-bit stipple diagrams.","s":"Live","bm":"gemini-helium-medium","kb":83.1,"bt":"2026-12-21 11:45","dur":158},{"id":37,"d":12,"sl":"micro-interaction-reel","n":"120ms Tactile Manifesto","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/micro-interaction-reel/","r":"https://github.com/1nc0gn30/micro-interaction-reel","st":"Framer Motion + Web Audio Click Pack","m":"Interactive essay proving why sub-150ms spring feedback outperforms heavy entrance animations","p":"Flip side-by-side toggles between sloppy 600ms eases and razor-crisp 120ms detents.","s":"Live","bm":"gemini-helium-medium","kb":105.2,"bt":"2026-12-21 12:15","dur":189},{"id":38,"d":12,"sl":"screaming-teapot-museum","n":"The Infinite Hold Music","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/screaming-teapot-museum/","r":"https://github.com/1nc0gn30/screaming-teapot-museum","st":"Web Audio Opus-No1 Lo-Fi Synth + CSS","m":"Satirical 1998 corporate phone tree where every keypress transfers you to stranger departments","p":"Press 0 for operator, 4 for existential billing, or sit on hold #412 listening to warm FM chimes.","s":"Live","bm":"gemini-helium-medium","kb":92.6,"bt":"2026-12-21 12:44","dur":118},{"id":39,"d":12,"sl":"asn-peering-crossroad","n":"IXP Peering Crossroad","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/asn-peering-crossroad/","r":"https://github.com/1nc0gn30/asn-peering-crossroad","st":"SVG Flow Matrix + Static Peering Dataset","m":"Trace how BGP AS-PATH prepending, local-pref, and communities steer traffic around outages","p":"Sever one simulated submarine route and watch AS numbers re-converge in slow motion.","s":"Live","bm":"gemini-helium-medium","kb":73.5,"bt":"2026-12-21 13:14","dur":96},{"id":40,"d":13,"sl":"paper-fold-origami-3d","n":"Miura-Ori Solar Fold","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/paper-fold-origami-3d/","r":"https://github.com/1nc0gn30/paper-fold-origami-3d","st":"Three.js + Kinematic Hinge Mesh","m":"Single-degree-of-freedom rigid origami sheet collapsing from flat satellite array to compact tile","p":"Drag one corner slider to watch every parallelogram fold simultaneously without stretching.","s":"Live","bm":"gemini-helium-medium","kb":87.7,"bt":"2026-12-21 13:45","dur":142},{"id":41,"d":13,"sl":"unicode-confusable-mirror","n":"Homoglyph Confusable Lab","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/unicode-confusable-mirror/","r":"https://github.com/1nc0gn30/unicode-confusable-mirror","st":"TypeScript + Unicode Skeleton Table","m":"Spot sneaky Cyrillic, Greek, and mathematical lookalike glyphs inside domains, usernames, or PR diffs","p":"Highlights non-ASCII code points with red magnifying callouts and outputs punycode immediately.","s":"Live","bm":"gemini-helium-medium","kb":94.4,"bt":"2026-12-21 14:14","dur":121},{"id":42,"d":13,"sl":"fidonet-1984-bulletin","n":"FidoNet EchoMail 1984","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/fidonet-1984-bulletin/","r":"https://github.com/1nc0gn30/fidonet-1984-bulletin","st":"Monospace HTML + SVG Zone Map","m":"Archive of Tom Jennings' volunteer store-and-forward modem mesh spanning 35,000 global nodes pre-Web","p":"Inspect Zone:Net/Node.Point addressing and watch National Mail Hour (ZMH) relay bursts sweep Earth.","s":"Live","bm":"gemini-helium-medium","kb":97.6,"bt":"2026-12-21 14:44","dur":133},{"id":43,"d":14,"sl":"ant-pheromone-bakery","n":"Leafcutter Trail","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/ant-pheromone-bakery/","r":"https://github.com/1nc0gn30/ant-pheromone-bakery","st":"Canvas 2D Spatial Hash Grid","m":"Persistent micro-colony foraging fallen crumbs; draw chalk walls to force emergent detours","p":"Tiny ambient terrarium built to stay quietly alive in a pinned browser tab all afternoon.","s":"Live","bm":"gemini-helium-medium","kb":75.9,"bt":"2026-12-21 15:14","dur":98},{"id":44,"d":14,"sl":"jwt-header-none-museum","n":"Auth Token Anatomy","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/jwt-header-none-museum/","r":"https://github.com/1nc0gn30/jwt-header-none-museum","st":"Pure TypeScript + Web Crypto API","m":"Interactive breakdown of PASETO vs JWT vs Macaroons caveats using real local Web Crypto signatures","p":"Toggle alg:none, clock skew, and Macaroon caveat attenuation in a safe offline sandbox.","s":"Live","bm":"gemini-helium-medium","kb":84.2,"bt":"2026-12-21 15:44","dur":102},{"id":45,"d":14,"sl":"split-flap-poetry-wall","n":"Solari Split-Flap Studio","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/split-flap-poetry-wall/","r":"https://github.com/1nc0gn30/split-flap-poetry-wall","st":"CSS 3D RotateX + Web Audio Card Clack","m":"Authentic Italian departure-board mechanical flapper sequencing multi-line announcements with stagger","p":"Type any custom timetable, hit dispatch, and record the crisp rattling mechanical cascade.","s":"Live","bm":"gemini-helium-medium","kb":88.2,"bt":"2026-12-21 16:15","dur":169},{"id":46,"d":14,"sl":"karplus-strong-loom","n":"Plucked String Loom","c":"Physics & Sound","h":"GitHub Pages","u":"https://1nc0gn30.github.io/karplus-strong-loom/","r":"https://github.com/1nc0gn30/karplus-strong-loom","st":"AudioWorklet Karplus-Strong DSP","m":"Strum 12 physical-model strings across a minimal wooden frame where decay responds to mouse speed","p":"Real-time waveguide synthesis running purely in AudioWorklet with zero audio sample files.","s":"Live","bm":"gemini-helium-medium","kb":97.2,"bt":"2026-12-21 16:44","dur":123},{"id":47,"d":15,"sl":"pointcloud-monument-walk","n":"LiDAR Fossil Quarry","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/pointcloud-monument-walk/","r":"https://github.com/1nc0gn30/pointcloud-monument-walk","st":"Three.js Points + Custom Elevation Ramp","m":"Procedural 250,000-point laser scan of terraced basalt steps revealed by a sweeping scanner plane","p":"Freeze the sweep anywhere to measure cross-section elevation profiles in meters.","s":"Live","bm":"gemini-helium-medium","kb":95.7,"bt":"2026-12-21 17:15","dur":140},{"id":48,"d":15,"sl":"project-toto-punchcard","n":"Jacquard to 80 Columns","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/project-toto-punchcard/","r":"https://github.com/1nc0gn30/project-toto-punchcard","st":"Interactive Punchcard Canvas + EBCDIC Map","m":"Punch holes directly into a virtual 1928 IBM 80-column card and decode Hollerith ASCII/EBCDIC live","p":"Connects 1804 silk-loom pasteboard cards straight to why terminal lines are still 80 columns wide.","s":"Live","bm":"gemini-helium-medium","kb":81.5,"bt":"2026-12-21 17:44","dur":111},{"id":49,"d":15,"sl":"http-cache-truth-table","n":"Cache-Control Simulator","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/http-cache-truth-table/","r":"https://github.com/1nc0gn30/http-cache-truth-table","st":"Pure TypeScript + Flow Diagram","m":"Visual truth table tracing browser, CDN edge, and origin hits across ETag, s-maxage, and stale-while-revalidate","p":"Paste a real header line and simulate clicks at T+10s, T+5m, and T+2h to catch accidental leaks.","s":"Live","bm":"gemini-helium-medium","kb":98.0,"bt":"2026-12-21 18:15","dur":162},{"id":50,"d":16,"sl":"morphing-liquid-typography","n":"Ink Bleed Title Card","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/morphing-liquid-typography/","r":"https://github.com/1nc0gn30/morphing-liquid-typography","st":"SVG Turbulence Filter + CSS Keyframes","m":"Editorial liquid-ink reveal engine transforming sharp geometric grotesks into organic poster titles","p":"Tune viscosity, paper grain, and spread timing to preview dramatic chapter-opener cards.","s":"Live","bm":"gemini-helium-medium","kb":75.7,"bt":"2026-12-21 18:44","dur":95},{"id":51,"d":16,"sl":"forgotten-web-ring","n":"Geocities Geological Core","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/forgotten-web-ring/","r":"https://github.com/1nc0gn30/forgotten-web-ring","st":"SVG Stratigraphy + Pure HTML","m":"Vertical soil-core excavation drilling through 1995–2009 web fossils: hit counters, spacer GIFs, guestbooks","p":"Scroll down 3,000 pixels of sediment to uncover clickable museum recreations of extinct HTML tags.","s":"Live","bm":"gemini-helium-medium","kb":97.2,"bt":"2026-12-21 19:14","dur":125},{"id":52,"d":16,"sl":"elf-section-explorer","n":"ELF64 Binary Map","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/elf-section-explorer/","r":"https://github.com/1nc0gn30/elf-section-explorer","st":"TypeScript + Browser DataView","m":"Drop any tiny Linux binary locally to visualize headers, PT_LOAD segments, PLT/GOT, and RPATH flags","p":"Never leaves your browser — verifies NX, RELRO, PIE, and stack canary bits in one glance.","s":"Live","bm":"gemini-helium-medium","kb":90.1,"bt":"2026-12-21 19:44","dur":113},{"id":53,"d":17,"sl":"apollo-agc-rope-core","n":"Core Rope Memory 1969","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/apollo-agc-rope-core/","r":"https://github.com/1nc0gn30/apollo-agc-rope-core","st":"SVG Threading Puzzle + Pure JS","m":"History of the women weavers of Raytheon hand-threading LOL memory wires for the Apollo Guidance Computer","p":"Thread a single sense wire through or around ferrite cores to encode 1s and 0s by hand.","s":"Live","bm":"gemini-helium-medium","kb":82.8,"bt":"2026-12-21 20:14","dur":101},{"id":54,"d":17,"sl":"orbital-lagrange-drift","n":"Lagrange Drift Garden","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/orbital-lagrange-drift/","r":"https://github.com/1nc0gn30/orbital-lagrange-drift","st":"Three.js + Symplectic Leapfrog Integrator","m":"Launch glowing probes near L1–L5 points of a stylized binary planet system and trace halo orbits","p":"Shows why James Webb sits perched dynamically at L2 rather than falling into deep space.","s":"Live","bm":"gemini-helium-medium","kb":80.7,"bt":"2026-12-21 20:46","dur":196},{"id":55,"d":17,"sl":"aspect-ratio-safe-zone","n":"Safe-Zone Frame Overlay","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/aspect-ratio-safe-zone/","r":"https://github.com/1nc0gn30/aspect-ratio-safe-zone","st":"Canvas 2D + PNG Export","m":"Drop any thumbnail or clip frame to overlay exact TikTok, Reels, Shorts, and X UI occlusion zones","p":"Catches hidden captions and cropped titles before exporting from your video editor.","s":"Live","bm":"gemini-helium-medium","kb":97.5,"bt":"2026-12-21 21:14","dur":124},{"id":56,"d":17,"sl":"sandpile-avalanches","n":"Abelian Sandpile Clock","c":"Physics & Sound","h":"GitHub Pages","u":"https://1nc0gn30.github.io/sandpile-avalanches/","r":"https://github.com/1nc0gn30/sandpile-avalanches","st":"WebAssembly / TypedArray + Canvas","m":"Self-organized criticality grid dropping single grains that spark hypnotic diamond fractal avalanches","p":"Click anywhere to drop 10,000 grains at once and listen to sparse glass chimes scale with cascade size.","s":"Live","bm":"gemini-helium-medium","kb":74.2,"bt":"2026-12-21 21:44","dur":99},{"id":57,"d":18,"sl":"kinetic-blueprint-unfold","n":"Blueprint Fold Cinema","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/kinetic-blueprint-unfold/","r":"https://github.com/1nc0gn30/kinetic-blueprint-unfold","st":"CSS 3D Fold Panels + SVG Draft Strokes","m":"Engineering schematic that unfolds like an accordion map while white ink strokes draw themselves on cue","p":"Demonstrates staggered stroke-dashoffset choreography on real architectural cross-sections.","s":"Live","bm":"gemini-helium-medium","kb":89.1,"bt":"2026-12-21 22:15","dur":188},{"id":58,"d":18,"sl":"weather-of-dead-urls","n":"Archive Weather Bureau","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/weather-of-dead-urls/","r":"https://github.com/1nc0gn30/weather-of-dead-urls","st":"Procedural Isobar Canvas + Pure JS","m":"Surreal meteorological forecast charting link-rot fronts, low-pressure 404 troughs, and TLS renewals","p":"A calm coastal radar screen announcing imaginary storms sweeping over the early web.","s":"Live","bm":"gemini-helium-medium","kb":85.5,"bt":"2026-12-21 22:44","dur":102},{"id":59,"d":18,"sl":"ssh-wire-walkthrough","n":"SSH Packet Microscope","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/ssh-wire-walkthrough/","r":"https://github.com/1nc0gn30/ssh-wire-walkthrough","st":"Pure TypeScript + SVG Sequence","m":"Step-by-step visualization of Curve25519 KEX, host-key pinning, agent forwarding risks, and ProxyJump","p":"Shows why agent forwarding on untrusted hosts can impersonate your key across internal boxes.","s":"Live","bm":"gemini-helium-medium","kb":99.3,"bt":"2026-12-21 23:15","dur":167},{"id":60,"d":19,"sl":"dialup-handshake-decoded","n":"V.90 Handshake Anatomy","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/dialup-handshake-decoded/","r":"https://github.com/1nc0gn30/dialup-handshake-decoded","st":"Web Audio Synthesis + Spectrogram Canvas","m":"Play the iconic 56k modem screech slowed down with annotated waterfall markers for every phase","p":"Highlights echo-canceler disable (2100 Hz), line probing, baud rate negotiation, and training frames.","s":"Live","bm":"gemini-helium-medium","kb":79.6,"bt":"2026-12-21 23:44","dur":116},{"id":61,"d":19,"sl":"reaction-diffusion-coral","n":"Gray-Scott Coral Dish","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/reaction-diffusion-coral/","r":"https://github.com/1nc0gn30/reaction-diffusion-coral","st":"Three.js + Float Ping-Pong Render Targets","m":"Interactive petri dish shifting smoothly across coral, mitosis, fingerprint, and labyrinth presets","p":"Paint chemical feed directly with your cursor and freeze high-res PNG plates.","s":"Live","bm":"gemini-helium-medium","kb":83.7,"bt":"2026-12-22 00:16","dur":193},{"id":62,"d":19,"sl":"apca-contrast-microscope","n":"Optical Type Scale Ruler","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/apca-contrast-microscope/","r":"https://github.com/1nc0gn30/apca-contrast-microscope","st":"Pure HTML/CSS + Fluid clamp() Math","m":"Single-purpose fluid clamp() generator pairing viewport breakpoints with exact rem steps and line measures","p":"Tests 60–72ch reading density side-by-side at 375px, 768px, and 1440px in one screen.","s":"Live","bm":"gemini-helium-medium","kb":78.4,"bt":"2026-12-22 00:44","dur":97},{"id":63,"d":20,"sl":"camera-shutter-atlas","n":"Leaf vs Focal Shutter","c":"Wildcard Lab","h":"GitHub Pages","u":"https://1nc0gn30.github.io/camera-shutter-atlas/","r":"https://github.com/1nc0gn30/camera-shutter-atlas","st":"Canvas 2D + Slow-Mo 1/1000s Sim","m":"Mechanical simulator comparing iris blades, rolling CMOS sensors, and cloth focal-plane curtains","p":"Drag a fast spinning propeller behind each shutter type to watch real rolling-shutter skew appear.","s":"Live","bm":"gemini-helium-medium","kb":86.3,"bt":"2026-12-22 01:15","dur":152},{"id":64,"d":20,"sl":"binaural-tape-loop","n":"4-Track Cassette Loop","c":"Physics & Sound","h":"GitHub Pages","u":"https://1nc0gn30.github.io/binaural-tape-loop/","r":"https://github.com/1nc0gn30/binaural-tape-loop","st":"Web Audio Delay + Pitch Warble DSP","m":"Four independent virtual tape reels with adjustable speed, reverse toggle, saturation, and wow/flutter","p":"Drop harmonic notes onto staggered loops to build generative Disintegration-style ambience.","s":"Live","bm":"gemini-helium-medium","kb":93.7,"bt":"2026-12-22 01:44","dur":84},{"id":65,"d":20,"sl":"stuxnet-timeline-dossier","n":"Centrifuge Frequency Log","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/stuxnet-timeline-dossier/","r":"https://github.com/1nc0gn30/stuxnet-timeline-dossier","st":"Static Editorial Essay + SVG Gauges","m":"Clean historical breakdown of ICS/PLC air-gap physics and Siemens S7 rotor-speed manipulation (2010)","p":"Visualizes how fake normal telemetry hid physical 1,410 Hz → 2 Hz oscillation stress on operators.","s":"Live","bm":"gemini-helium-medium","kb":90.4,"bt":"2026-12-22 02:16","dur":219},{"id":66,"d":20,"sl":"swiss-grid-poster-cut","n":"Josef Grid Choreographer","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/swiss-grid-poster-cut/","r":"https://github.com/1nc0gn30/swiss-grid-poster-cut","st":"CSS Grid + View Transitions API","m":"International Typographic Style poster deck where 12 modular blocks re-layout via smooth View Transitions","p":"Click rhythm presets (1961 Zurich, 1972 Munich, Editorial Cover) to study disciplined grid motion.","s":"Live","bm":"gemini-helium-medium","kb":77.4,"bt":"2026-12-22 02:44","dur":87},{"id":67,"d":21,"sl":"ascii-clock-observatory","n":"The Tiny Sky Elevator","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/ascii-clock-observatory/","r":"https://github.com/1nc0gn30/ascii-clock-observatory","st":"Canvas + Procedural Day/Night Cycle","m":"Continuous vertical parallax ride from deep ocean trench through clouds into low Earth orbit","p":"Synced smoothly to your real clock altitude — pause at 11 km to inspect passing contrails and airliners.","s":"Live","bm":"gemini-helium-medium","kb":105.7,"bt":"2026-12-22 03:15","dur":139},{"id":68,"d":21,"sl":"kerberos-ticket-theatre","n":"Kerberos 3-Headed Flow","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/kerberos-ticket-theatre/","r":"https://github.com/1nc0gn30/kerberos-ticket-theatre","st":"SVG State Flow + Pure TS","m":"Visual theater playing AS-REQ, TGT, TGS-REQ, and AP-REQ tickets moving between Client, KDC, and Service","p":"Finally makes KDC key-sharing understandable in 60 seconds without giant textbook paragraphs.","s":"Live","bm":"gemini-helium-medium","kb":82.4,"bt":"2026-12-22 03:44","dur":100},{"id":69,"d":21,"sl":"voxel-bonsai-terrarium","n":"Procedural Voxel Bonsai","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/voxel-bonsai-terrarium/","r":"https://github.com/1nc0gn30/voxel-bonsai-terrarium","st":"Three.js + InstancedMesh + L-System","m":"Seeded miniature pine and cherry bonsai trees growing gently in seasonal wind inside a clay pot","p":"Change season from spring blossom to winter frost and export the deterministic 6-character seed.","s":"Live","bm":"gemini-helium-medium","kb":91.3,"bt":"2026-12-22 04:14","dur":118},{"id":70,"d":22,"sl":"markdown-table-carpenter","n":"Markdown Table Carpenter","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/markdown-table-carpenter/","r":"https://github.com/1nc0gn30/markdown-table-carpenter","st":"Pure TypeScript","m":"Paste messy TSV, CSV, or raw spreadsheet cells and align clean padded GFM tables with column sorting","p":"Handles escaping pipes, per-column alignment, and compact vs padded monospace modes instantly.","s":"Live","bm":"gemini-helium-medium","kb":87.5,"bt":"2026-12-22 04:44","dur":104},{"id":71,"d":22,"sl":"arpanet-1969-log-viewer","n":"LOG — The 1969 IMP Crash","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/arpanet-1969-log-viewer/","r":"https://github.com/1nc0gn30/arpanet-1969-log-viewer","st":"Interactive Teletype Scan + Pure HTML","m":"Minute-by-minute recreation of the UCLA→SRI packet link sending 'L', 'O', then crashing before 'G'","p":"Inspect the actual Honeywell DDP-516 IMP wiring schematic and Charles Kline's handwritten logbook.","s":"Live","bm":"gemini-helium-medium","kb":118.1,"bt":"2026-12-22 05:15","dur":162},{"id":72,"d":22,"sl":"double-pendulum-trace","n":"Chaos Twin Pendulums","c":"Physics & Sound","h":"GitHub Pages","u":"https://1nc0gn30.github.io/double-pendulum-trace/","r":"https://github.com/1nc0gn30/double-pendulum-trace","st":"Canvas 2D + RK4 Precision Solver","m":"Six double pendulums released 0.0001° apart diverging from exact unity into unpredictable ribbons","p":"Visual proof of Lyapunov sensitivity you can pause, scrub, and reset with one key.","s":"Live","bm":"gemini-helium-medium","kb":89.3,"bt":"2026-12-22 05:44","dur":109},{"id":73,"d":23,"sl":"film-credit-crawl-gen","n":"A24 End-Credit Choreography","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/film-credit-crawl-gen/","r":"https://github.com/1nc0gn30/film-credit-crawl-gen","st":"CSS Transform Compositor + Timecode","m":"Sub-pixel-smooth theatrical title card & rolling credit sequence maker with kerning and hold timers","p":"Prevents judder on 60Hz displays by snapping velocity to integer display-refresh frame multiples.","s":"Live","bm":"gemini-helium-medium","kb":96.6,"bt":"2026-12-22 06:14","dur":113},{"id":74,"d":23,"sl":"oauth-pkce-diagram","n":"OAuth PKCE Vault Walk","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/oauth-pkce-diagram/","r":"https://github.com/1nc0gn30/oauth-pkce-diagram","st":"Web Crypto SHA-256 + SVG Flow","m":"Generate real code_verifier and S256 code_challenge values and simulate an intercepted redirect attack","p":"Shows concretely why authorization-code interception fails when PKCE is enforced.","s":"Live","bm":"gemini-helium-medium","kb":77.8,"bt":"2026-12-22 06:44","dur":94},{"id":75,"d":23,"sl":"museum-of-dial-tones","n":"World Dial Tone Map","c":"Wildcard Lab","h":"GitHub Pages","u":"https://1nc0gn30.github.io/museum-of-dial-tones/","r":"https://github.com/1nc0gn30/museum-of-dial-tones","st":"Web Audio API + Inline World SVG","m":"Click 30 countries to synthesize their exact ITU-T national dial, ringback, and busy tone cadences","p":"Compare Japan's 400Hz hum, UK's dual-ring trill, and North America's 350+440Hz drone.","s":"Live","bm":"gemini-helium-medium","kb":101.9,"bt":"2026-12-22 07:16","dur":203},{"id":76,"d":24,"sl":"glass-labyrinth-mirror","n":"Kaleido Prism Hall","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/glass-labyrinth-mirror/","r":"https://github.com/1nc0gn30/glass-labyrinth-mirror","st":"Three.js + CubeCamera Specular Reflections","m":"Walk inside a tilted triangular prism chamber splitting one narrow white beam into dancing spectra","p":"Rotate the central glass shard and sweep thin chromatic aberration rainbows across slate walls.","s":"Live","bm":"gemini-helium-medium","kb":70.7,"bt":"2026-12-22 07:44","dur":94},{"id":77,"d":24,"sl":"living-moss-clock","n":"Slow Clock (1 Day = 1 Frame)","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/living-moss-clock/","r":"https://github.com/1nc0gn30/living-moss-clock","st":"Procedural Botanical Canvas + LocalStorage","m":"Extremely slow lichen & sundial timepiece that creeps forward only one millimeter per hour","p":"Check back across days to see shadows lengthen and faint rust rings migrate outward.","s":"Live","bm":"gemini-helium-medium","kb":68.3,"bt":"2026-12-22 08:14","dur":94},{"id":78,"d":24,"sl":"diff-patience-visualizer","n":"Patience Diff Inspector","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/diff-patience-visualizer/","r":"https://github.com/1nc0gn30/diff-patience-visualizer","st":"Pure TypeScript","m":"Compare Myers vs Patience vs Histogram diff algorithms side-by-side on identical pasted code blocks","p":"Reveals immediately why Patience diff keeps moved functions intact instead of scattering braces.","s":"Live","bm":"gemini-helium-medium","kb":88.8,"bt":"2026-12-22 08:46","dur":190},{"id":79,"d":24,"sl":"enigma-rotors-story","n":"Bombe & Zygalski Sheets","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/enigma-rotors-story/","r":"https://github.com/1nc0gn30/enigma-rotors-story","st":"Stacked Transparent SVG Masks","m":"Hands-on story of Polish cryptologists Rejewski, Różycki, and Zygalski's perforated paper sheets (1938)","p":"Slide translucent punched grids over a light table until aligned holes expose a daily rotor cycle.","s":"Live","bm":"gemini-helium-medium","kb":80.6,"bt":"2026-12-22 09:15","dur":141},{"id":80,"d":25,"sl":"micro-wave-doppler","n":"Doppler Ripple Basin","c":"Physics & Sound","h":"GitHub Pages","u":"https://1nc0gn30.github.io/micro-wave-doppler/","r":"https://github.com/1nc0gn30/micro-wave-doppler","st":"Canvas 2D + Web Audio Pitch Shifter","m":"Drag an emitting beacon past Mach 1 across a dark pond to watch sharp Mach cones emerge live","p":"Hear the exact passing-siren frequency plunge as you whip the emitter past the virtual listener ear.","s":"Live","bm":"gemini-helium-medium","kb":72.4,"bt":"2026-12-22 09:44","dur":94},{"id":81,"d":25,"sl":"cursor-spotlight-editorial","n":"Flashlight Monograph","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/cursor-spotlight-editorial/","r":"https://github.com/1nc0gn30/cursor-spotlight-editorial","st":"CSS Mask Radial + Spring Pointer","m":"Dark architectural photo-essay illuminated only by a soft spring-lagged tungsten spotlight mask","p":"Switch between wide floodlight, crisp snoot beam, and warm darkroom red safelight modes.","s":"Live","bm":"gemini-helium-medium","kb":74.6,"bt":"2026-12-22 10:14","dur":111},{"id":82,"d":25,"sl":"wireguard-noise-ik","n":"Noise_IK Handshake Card","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/wireguard-noise-ik/","r":"https://github.com/1nc0gn30/wireguard-noise-ik","st":"Pure TypeScript + SVG Flow","m":"Compact single-screen breakdown of WireGuard's 1-RTT Noise_IKpsk2 state, cookie reply, and roaming","p":"Explains DoS resistance, static-key protection, and why silent peers never respond to probes.","s":"Live","bm":"gemini-helium-medium","kb":79.0,"bt":"2026-12-22 10:44","dur":106},{"id":83,"d":26,"sl":"whirlwind-1951-crt","n":"Whirlwind Charactron 1951","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/whirlwind-1951-crt/","r":"https://github.com/1nc0gn30/whirlwind-1951-crt","st":"Canvas Vector Phosphor Persist","m":"Interactive chronicle of MIT's Whirlwind and SAGE — birth of real-time graphics and the light gun","p":"Point your cursor like a 1955 SAGE light gun at radar blips on a decaying round P7 phosphor tube.","s":"Live","bm":"gemini-helium-medium","kb":84.7,"bt":"2026-12-22 11:14","dur":112},{"id":84,"d":26,"sl":"topographic-contour-island","n":"Iso-Line Erosion Atlas","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/topographic-contour-island/","r":"https://github.com/1nc0gn30/topographic-contour-island","st":"Three.js + Vertex Height Shader","m":"Procedural volcanic ridge carved in real time by raindrop erosion with glowing topographic contour lines","p":"Slice water level up and down to transform mountain passes into sunken archipelagos.","s":"Live","bm":"gemini-helium-medium","kb":92.2,"bt":"2026-12-22 11:46","dur":225},{"id":85,"d":26,"sl":"emoji-zwj-dissector","n":"Unicode ZWJ Dissector","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/emoji-zwj-dissector/","r":"https://github.com/1nc0gn30/emoji-zwj-dissector","st":"TypeScript + Intl.Segmenter","m":"Break any complex emoji or grapheme cluster into raw UTF-8 bytes, UTF-16 surrogates, and ZWJ joins","p":"Shows why JavaScript's `.length` lies on family emojis and gives exact code-point slices.","s":"Live","bm":"gemini-helium-medium","kb":95.3,"bt":"2026-12-22 12:15","dur":123},{"id":86,"d":27,"sl":"tiny-weather-vending","n":"Midnight Vending Machine","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/tiny-weather-vending/","r":"https://github.com/1nc0gn30/tiny-weather-vending","st":"CSS Glass Glow + Web Audio Hum","m":"Rain-streaked Tokyo-alley drink machine selling impossible cans like 'Static', 'Clear Fog', and '5:04 AM'","p":"Drop a virtual coin, hear it tumble down the chute, and collect tiny illustrated tin labels.","s":"Live","bm":"gemini-helium-medium","kb":100.5,"bt":"2026-12-22 12:45","dur":133},{"id":87,"d":27,"sl":"bezier-rope-lettering","n":"Ribbon Path Scrubber","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/bezier-rope-lettering/","r":"https://github.com/1nc0gn30/bezier-rope-lettering","st":"Canvas 2D + Scroll Progress","m":"Dynamic SVG ribbon sweeping 3D perspective letters smoothly across looping figure-eight splines","p":"Customize copy, color duo, and wave tension for instant hero-section motion concepts.","s":"Live","bm":"gemini-helium-medium","kb":80.1,"bt":"2026-12-22 13:16","dur":181},{"id":88,"d":27,"sl":"knots-and-hitches-lab","n":"Topological Knot Bench","c":"Wildcard Lab","h":"GitHub Pages","u":"https://1nc0gn30.github.io/knots-and-hitches-lab/","r":"https://github.com/1nc0gn30/knots-and-hitches-lab","st":"Three.js TubeGeometry + Step Slider","m":"Step-by-step animated rope geometry for bowline, clove hitch, figure-eight, and prusik friction knots","p":"Rotate freely behind the bight to see how load actually locks each turn without squinting at flat diagrams.","s":"Live","bm":"gemini-helium-medium","kb":84.2,"bt":"2026-12-22 13:46","dur":183},{"id":89,"d":28,"sl":"dnssec-chain-verifier","n":"DNSSEC Trust Chain Wall","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/dnssec-chain-verifier/","r":"https://github.com/1nc0gn30/dnssec-chain-verifier","st":"Pure TypeScript + SVG Lock Graph","m":"Walk visually from the ICANN Root KSK ceremony down through DS, DNSKEY, and RRSIG verification steps","p":"Tamper with one signature bit anywhere along the tree to watch red validation failure ripple downward.","s":"Live","bm":"gemini-helium-medium","kb":99.8,"bt":"2026-12-22 14:15","dur":125},{"id":90,"d":28,"sl":"teletype-baudot-1930","n":"5-Bit Baudot Telegraph","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/teletype-baudot-1930/","r":"https://github.com/1nc0gn30/teletype-baudot-1930","st":"Interactive Paper-Tape Punch + Pure JS","m":"Encode messages into 1930s ITA2 5-bit punched paper tape with LTRS/FIGS shift codes","p":"Watch real chads punch out on yellow tape and hear why 45.45-baud teleprinters shaped ASCII.","s":"Live","bm":"gemini-helium-medium","kb":85.1,"bt":"2026-12-22 14:45","dur":122},{"id":91,"d":28,"sl":"json-schema-diff-lens","n":"Breaking API Diff Lens","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/json-schema-diff-lens/","r":"https://github.com/1nc0gn30/json-schema-diff-lens","st":"Pure TypeScript","m":"Paste two JSON Schema objects to flag strictly breaking changes (removed props, narrowed enums, type shifts)","p":"Zero server upload — separates safe additive edits from red-alert consumer breakers cleanly.","s":"Live","bm":"gemini-helium-medium","kb":102.0,"bt":"2026-12-22 15:15","dur":122},{"id":92,"d":28,"sl":"lissajous-oscilloscope","n":"Tektronix XY Scope","c":"Physics & Sound","h":"GitHub Pages","u":"https://1nc0gn30.github.io/lissajous-oscilloscope/","r":"https://github.com/1nc0gn30/lissajous-oscilloscope","st":"Web Audio Stereo XY + Phosphor Glow","m":"Authentic green P31 beam oscilloscope turning stereo sine ratios and phase shifts into floating 3D-like knots","p":"Flip on beam persistence and sweep phase slowly while listening to warm pure stereo oscillators.","s":"Live","bm":"gemini-helium-medium","kb":79.5,"bt":"2026-12-22 15:44","dur":96},{"id":93,"d":29,"sl":"brutalist-neon-sign-room","n":"Bent Glass Neon Shop","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/brutalist-neon-sign-room/","r":"https://github.com/1nc0gn30/brutalist-neon-sign-room","st":"Three.js + UnrealBloom + Tube Extrusion","m":"Type short words rendered as hand-bent gas-filled glass tubes with dark electrode boots and buzz audio","p":"Switch gas chemistry between neon red-orange, argon blue, and mercury phosphor white.","s":"Live","bm":"gemini-helium-medium","kb":73.3,"bt":"2026-12-22 16:14","dur":101},{"id":94,"d":29,"sl":"flipbook-cut-studio","n":"12fps Frame-Rate Teacher","c":"Motion Edit","h":"GitHub Pages","u":"https://1nc0gn30.github.io/flipbook-cut-studio/","r":"https://github.com/1nc0gn30/flipbook-cut-studio","st":"Canvas 2D + Onion-Skin Layers","m":"Compare 60fps sterile slides vs 24fps film vs 12fps animated 'on twos' smear frames on one looping ball","p":"Proves visually why hand-placed anticipation and squash-stretch beat raw frame-rate boosts.","s":"Live","bm":"gemini-helium-medium","kb":90.0,"bt":"2026-12-22 16:44","dur":113},{"id":95,"d":29,"sl":"cipher-disk-alberti","n":"Alberti Brass Disk 1467","c":"Wildcard Lab","h":"GitHub Pages","u":"https://1nc0gn30.github.io/cipher-disk-alberti/","r":"https://github.com/1nc0gn30/cipher-disk-alberti","st":"Rotatable Dual SVG Concentric Rings","m":"Tactile Renaissance polyalphabetic brass cipher wheel you drag directly by hand to rotate alphabets","p":"Encodes and decodes messages physically while tracing Leon Battista Alberti's 1467 treatise.","s":"Live","bm":"gemini-helium-medium","kb":61.6,"bt":"2026-12-22 17:14","dur":75},{"id":96,"d":29,"sl":"http3-quic-migration","n":"QUIC Connection Migration","c":"Hacker & Protocol","h":"GitHub Pages","u":"https://1nc0gn30.github.io/http3-quic-migration/","r":"https://github.com/1nc0gn30/http3-quic-migration","st":"SVG Animation + Pure TypeScript","m":"Toggle a laptop between Wi-Fi and 5G mid-stream to see why Connection IDs survive IP changes without resets","p":"Contrasts TCP's brittle 4-tuple teardown with HTTP/3's encrypted roaming across IP swaps.","s":"Live","bm":"gemini-helium-medium","kb":85.9,"bt":"2026-12-22 17:45","dur":116},{"id":97,"d":30,"sl":"project-west-ford-1963","n":"480 Million Copper Needles","c":"Hidden Tech History","h":"GitHub Pages","u":"https://1nc0gn30.github.io/project-west-ford-1963/","r":"https://github.com/1nc0gn30/project-west-ford-1963","st":"Three.js Ring Field + Archival Notes","m":"Story of the 1963 Project West Ford orbital copper-dipole ring launched to bounce radio signals worldwide","p":"Explore the dipole orbit shell around Earth and read the astronomers' protest letters that sparked space law.","s":"Live","bm":"gemini-helium-medium","kb":86.4,"bt":"2026-12-22 18:15","dur":114},{"id":98,"d":30,"sl":"color-blind-palette-lens","n":"CVD Palette Stress Test","c":"Hyper-Focused Tool","h":"GitHub Pages","u":"https://1nc0gn30.github.io/color-blind-palette-lens/","r":"https://github.com/1nc0gn30/color-blind-palette-lens","st":"Pure TypeScript + SVG Matrix Filters","m":"Paste 5 chart colors to view deuteranopia, protanopia, tritanopia, and monochrome print simultaneously","p":"Flags colliding series pairs automatically and suggests distinct lightness offsets.","s":"Live","bm":"gemini-helium-medium","kb":91.3,"bt":"2026-12-22 18:45","dur":161},{"id":99,"d":30,"sl":"living-aquarium-tabs","n":"ASCII Tide Pool","c":"Alive & Weird Art","h":"GitHub Pages","u":"https://1nc0gn30.github.io/living-aquarium-tabs/","r":"https://github.com/1nc0gn30/living-aquarium-tabs","st":"Canvas Monospace + Ecosystem State","m":"Tiny coastal tide pool drawn in shifting turquoise characters with rising real-time lunar tide heights","p":"Hermit crabs, anemones, and kelp react whenever waves spill over the rocky threshold.","s":"Live","bm":"gemini-helium-medium","kb":78.2,"bt":"2026-12-22 19:15","dur":160},{"id":100,"d":30,"sl":"autopilot-100-museum","n":"Season 3 Finale: The 100-Site Hall","c":"Three.js & WebGL","h":"GitHub Pages","u":"https://1nc0gn30.github.io/autopilot-100-museum/","r":"https://github.com/1nc0gn30/autopilot-100-museum","st":"Three.js Corridor + Instanced Glass Plaques","m":"Walkable 3D gallery displaying all 99 preceding sites along a single obsidian-ivory vaulted hallway","p":"Day 30 capstone uniting every link, host badge, category filter, and Gemini Helium build log in one walk.","s":"Finale","bm":"gemini-helium-medium","kb":null,"bt":null,"dur":null}];
+
+  const CAT_COLORS = {
+    'Three.js & WebGL': '#e0b86c',
+    'Hidden Tech History': '#e8dcc8',
+    'Hyper-Focused Tool': '#58b8b0',
+    'Motion Edit': '#e06a50',
+    'Alive & Weird Art': '#7ec88a',
+    'Hacker & Protocol': '#e5a93c',
+    'Physics & Sound': '#6aa8e0',
+    'Wildcard Lab': '#b48ce0'
+  };
+
+  const GALLERY_SITES = SITES.slice(0, 99); // #001-#099 along the corridor
+  const FINALE_SITE = SITES[99];            // #100 at the end oculus
+
+  // State
+  let currentView = 'hall';
+  let activeCategory = 'ALL';
+  let activeHost = 'ALL';
+  let searchQuery = '';
+  let selectedId = null;
+  let hoveredIdx = -1;
+  let tourActive = false;
+  let matchIds = new Set(SITES.map(s => s.id));
+  let matchCursor = 0;
+
+  // Hall geometry constants
+  const BAY_SPACING = 3.0;           // Z distance between successive plaques
+  const HALL_HALF_W = 6.6;           // Half width of corridor
+  const HALL_HEIGHT = 9.4;           // Vault peak height
+  const FIRST_PLAQUE_Z = -6.0;
+  const LAST_PLAQUE_Z = FIRST_PLAQUE_Z - (GALLERY_SITES.length - 1) * BAY_SPACING; // -300
+  const OCULUS_Z = LAST_PLAQUE_Z - 14;                                              // -314
+  const CAM_MIN_Z = OCULUS_Z + 12;
+  const CAM_MAX_Z = 5.5;
+  const PLAQUE_X = 5.35;
+  const PLAQUE_Y = 2.65;
+  const PLAQUE_W = 3.2;
+  const PLAQUE_H = 2.12;
+
+  // Camera state
+  let camZ = 4.5, targetZ = 4.5;
+  let camX = 0, targetX = 0;
+  let yaw = 0, targetYaw = 0;
+  let pitch = 0.02, targetPitch = 0.02;
+  let keys = {};
+  let isDragging = false;
+  let dragStartX = 0, dragStartY = 0, dragMoved = 0;
+  let walkHintHidden = false;
+
+  // Web Audio subtle gallery acoustics
+  let audioCtx = null, ambientGain = null, audioOn = false;
+  function initAudio() {
+    if (audioCtx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+    ambientGain = audioCtx.createGain();
+    ambientGain.gain.value = 0.0;
+    ambientGain.connect(audioCtx.destination);
+    // Warm cathedral drone (A1 + E2 + soft low-pass)
+    [55, 82.41, 110].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = i === 0 ? 'sine' : 'triangle';
+      osc.frequency.value = freq;
+      const g = audioCtx.createGain();
+      g.gain.value = i === 0 ? 0.14 : (i === 1 ? 0.06 : 0.03);
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 210;
+      osc.connect(g).connect(lp).connect(ambientGain);
+      osc.start();
+    });
+  }
+  function playChime(freq = 523.25) {
+    if (!audioOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.75);
+  }
+  document.getElementById('btn-audio').addEventListener('click', () => {
+    initAudio();
+    if (!audioCtx) { showToast('Audio unavailable in this browser'); return; }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    audioOn = !audioOn;
+    const btn = document.getElementById('btn-audio');
+    btn.setAttribute('aria-pressed', String(audioOn));
+    btn.classList.toggle('active', audioOn);
+    document.getElementById('audio-icon').textContent = audioOn ? '🔊' : '🔇';
+    ambientGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    ambientGain.gain.linearRampToValueAtTime(audioOn ? 0.18 : 0.0, audioCtx.currentTime + 0.4);
+    if (audioOn) playChime(440);
+  });
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // Format helpers
+  const pad3 = n => String(n).padStart(3, '0');
+  const getCatColor = c => CAT_COLORS[c] || '#c9a96e';
+
+  function getFilteredSites() {
+    const q = searchQuery.trim().toLowerCase();
+    return SITES.filter(s => {
+      if (activeCategory !== 'ALL' && s.c !== activeCategory) return false;
+      if (activeHost !== 'ALL' && s.h !== activeHost) return false;
+      if (q) {
+        const hay = `#${pad3(s.id)} ${s.id} day ${s.d} ${s.n} ${s.c} ${s.h} ${s.st} ${s.p} ${s.m} ${s.sl}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  // Build Category Chips
+  const catChipsEl = document.getElementById('cat-chips');
+  const catCounts = {};
+  SITES.forEach(s => { catCounts[s.c] = (catCounts[s.c] || 0) + 1; });
+  const chipDefs = [['ALL', '#f2ece1', SITES.length]].concat(
+    Object.keys(CAT_COLORS).map(k => [k, CAT_COLORS[k], catCounts[k] || 0])
+  );
+  chipDefs.forEach(([name, color, count]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cat-chip' + (name === 'ALL' ? ' active' : '');
+    b.style.setProperty('--chip-color', color);
+    b.dataset.cat = name;
+    b.innerHTML = name === 'ALL'
+      ? `All <span style="opacity:.6">${count}</span>`
+      : `<span class="cat-dot"></span>${name} <span style="opacity:.55">${count}</span>`;
+    b.addEventListener('click', () => {
+      activeCategory = name;
+      document.querySelectorAll('.cat-chip').forEach(el => el.classList.toggle('active', el.dataset.cat === name));
+      applyFilters();
+    });
+    catChipsEl.appendChild(b);
+  });
+
+  document.getElementById('host-filter').addEventListener('change', e => {
+    activeHost = e.target.value;
+    applyFilters();
+  });
+  document.getElementById('search-input').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    applyFilters();
+  });
+
+  // Build Scrubber Ticks
+  const railTicksEl = document.getElementById('rail-ticks');
+  const tickEls = [];
+  GALLERY_SITES.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'rail-tick';
+    d.style.setProperty('--tick-color', getCatColor(s.c));
+    d.dataset.id = s.id;
+    railTicksEl.appendChild(d);
+    tickEls.push(d);
+  });
+
+  // Build Catalog Grid
+  const catalogGridEl = document.getElementById('catalog-grid');
+  function renderGrid() {
+    const list = getFilteredSites();
+    document.getElementById('grid-count').textContent = `${list.length} / ${SITES.length} Exhibits`;
+    catalogGridEl.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    list.forEach(s => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'cat-card';
+      card.style.setProperty('--card-accent', getCatColor(s.c));
+      card.innerHTML = `
+        <div class="cc-top">
+          <span class="cc-id">#${pad3(s.id)} · DAY ${s.d}</span>
+          <span>${s.h}</span>
+        </div>
+        <h3 class="cc-title">${escapeHtml(s.n)}</h3>
+        <p class="cc-pitch">${escapeHtml(s.p)}</p>
+        <div class="cc-meta">
+          <span style="color:${getCatColor(s.c)}">${escapeHtml(s.c)}</span>
+          <span>${s.kb ? s.kb + ' KB' : (s.id === 100 ? 'FINALE' : 'LIVE')}</span>
+        </div>`;
+      card.addEventListener('click', () => {
+        if (s.id <= 99) {
+          focusExhibit(s.id - 1, true);
+        } else {
+          openDossier(s);
+        }
+      });
+      frag.appendChild(card);
+    });
+    catalogGridEl.appendChild(frag);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  // Build Telemetry & Log View
+  function renderLogs() {
+    const built = SITES.filter(s => s.kb != null);
+    const totalKb = built.reduce((a, b) => a + b.kb, 0);
+    const durs = SITES.filter(s => s.dur != null).map(s => s.dur);
+    const avgDur = durs.length ? Math.round(durs.reduce((a, b) => a + b, 0) / durs.length) : 0;
+    const minDur = durs.length ? Math.min(...durs) : 0;
+    const maxDur = durs.length ? Math.max(...durs) : 0;
+
+    const kpis = [
+      ['Total Exhibits', '100', '99 corridor plaques + #100 finale'],
+      ['Autopilot Builds', `${built.length}`, 'Gemini Helium verified runs'],
+      ['Static Payload', `${(totalKb / 1024).toFixed(2)} MB`, `${totalKb.toFixed(0)} KB total HTML/CSS/JS`],
+      ['Avg Build Time', `${avgDur}s`, `Fastest ${minDur}s · Longest ${maxDur}s`]
+    ];
+    document.getElementById('kpi-grid').innerHTML = kpis.map(([l, n, sub]) => `
+      <div class="kpi-card">
+        <div class="kpi-label">${l}</div>
+        <div class="kpi-num">${n}</div>
+        <div class="kpi-sub">${sub}</div>
+      </div>`).join('');
+
+    const catEntries = Object.keys(CAT_COLORS).map(c => [c, catCounts[c] || 0]).sort((a, b) => b[1] - a[1]);
+    const maxCat = Math.max(...catEntries.map(e => e[1]), 1);
+    document.getElementById('cat-bars').innerHTML = catEntries.map(([c, n]) => `
+      <div class="bar-row">
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${(n / maxCat * 100).toFixed(1)}%;background:${CAT_COLORS[c]}"></div></div>
+        <span style="text-align:right;color:var(--ivory-dim)">${n}</span>
+      </div>`).join('');
+
+    const hostCounts = {};
+    SITES.forEach(s => { hostCounts[s.h] = (hostCounts[s.h] || 0) + 1; });
+    const hostEntries = Object.entries(hostCounts).sort((a, b) => b[1] - a[1]);
+    const hostColors = { 'GitHub Pages': '#e0b86c', 'Netlify': '#58b8b0', 'Firebase Hosting': '#e06a50' };
+    document.getElementById('host-bars').innerHTML = hostEntries.map(([h, n]) => `
+      <div class="bar-row">
+        <span>${h}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${n}%;background:${hostColors[h] || '#c9a96e'}"></div></div>
+        <span style="text-align:right;color:var(--ivory-dim)">${n}</span>
+      </div>`).join('');
+
+    const tbody = document.getElementById('log-tbody');
+    const frag = document.createDocumentFragment();
+    SITES.forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="color:var(--brass-bright);font-weight:600">#${pad3(s.id)}</td>
+        <td>D${s.d}</td>
+        <td style="color:var(--ivory);font-family:var(--font-sans);font-weight:500">${escapeHtml(s.n)}</td>
+        <td style="color:${getCatColor(s.c)}">${escapeHtml(s.c)}</td>
+        <td>${escapeHtml(s.h)}</td>
+        <td>${s.kb ? s.kb + ' KB' : '—'}</td>
+        <td>${s.dur != null ? s.dur + 's' : '—'}</td>
+        <td style="color:var(--ivory-dim)">${s.bt || (s.id === 100 ? 'Capstone' : 'Launch')}</td>`;
+      tr.addEventListener('click', () => {
+        setView('hall');
+        if (s.id <= 99) focusExhibit(s.id - 1, false);
+        else { targetZ = CAM_MIN_Z; targetX = 0; targetYaw = 0; openDossier(s); }
+      });
+      frag.appendChild(tr);
+    });
+    tbody.appendChild(frag);
+  }
+
+  // View Switcher
+  function setView(view) {
+    currentView = view;
+    document.querySelectorAll('.mode-tab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    document.getElementById('view-grid').classList.toggle('active', view === 'grid');
+    document.getElementById('view-logs').classList.toggle('active', view === 'logs');
+    if (view === 'grid') renderGrid();
+    if (view !== 'hall' && tourActive) toggleTour(false);
+  }
+  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+  // Dossier Panel
+  function openDossier(s) {
+    selectedId = s.id;
+    document.getElementById('dos-num').textContent = `#${pad3(s.id)} · DAY ${s.d}`;
+    const catBadge = document.getElementById('dos-cat');
+    catBadge.textContent = s.c;
+    catBadge.style.borderColor = getCatColor(s.c);
+    catBadge.style.color = getCatColor(s.c);
+    document.getElementById('dos-host').textContent = s.h;
+    document.getElementById('dos-title').textContent = s.n;
+    document.getElementById('dos-pitch').textContent = s.p;
+    document.getElementById('dos-mech').textContent = s.m;
+    document.getElementById('dos-stack').textContent = s.st;
+    document.getElementById('dos-model').textContent = s.bm;
+    document.getElementById('dos-status').textContent = s.s === 'Finale' ? 'Capstone Live' : 'Verified Live';
+    document.getElementById('dos-size').textContent = s.kb ? `${s.kb} KB` : (s.id === 100 ? 'Single-file HTML' : 'Published');
+    document.getElementById('dos-dur').textContent = s.dur != null ? `${s.dur} sec` : 'Day 1 Baseline';
+    document.getElementById('dos-time').textContent = s.bt ? `${s.bt} UTC` : (s.id === 100 ? '2026-12-22 · Season 3 Finale' : '2026-11-23 · Season Opening');
+    document.getElementById('dos-live').href = s.u;
+    document.getElementById('dos-repo').href = s.r;
+    document.getElementById('dos-copy').onclick = () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(s.u).then(() => showToast(`Copied #${pad3(s.id)} link`)).catch(() => showToast(s.u));
+      } else {
+        showToast(s.u);
+      }
+    };
+    document.getElementById('dos-prev').disabled = s.id <= 1;
+    document.getElementById('dos-next').disabled = s.id >= 100;
+    document.getElementById('dossier').classList.add('open');
+    playChime(392 + (s.id % 12) * 32);
+  }
+  function closeDossier() {
+    selectedId = null;
+    document.getElementById('dossier').classList.remove('open');
+  }
+  document.getElementById('dos-close').addEventListener('click', closeDossier);
+  document.getElementById('dos-prev').addEventListener('click', () => {
+    if (!selectedId || selectedId <= 1) return;
+    const prevIdx = selectedId - 2;
+    focusExhibit(prevIdx, currentView !== 'hall');
+  });
+  document.getElementById('dos-next').addEventListener('click', () => {
+    if (!selectedId || selectedId >= 100) return;
+    if (selectedId === 99) {
+      targetZ = CAM_MIN_Z; targetX = 0; targetYaw = 0; targetPitch = 0.06;
+      openDossier(FINALE_SITE);
+    } else {
+      focusExhibit(selectedId, currentView !== 'hall');
+    }
+  });
+
+  // Tour Toggle
+  function toggleTour(force) {
+    tourActive = typeof force === 'boolean' ? force : !tourActive;
+    const btn = document.getElementById('btn-tour');
+    btn.setAttribute('aria-pressed', String(tourActive));
+    btn.classList.toggle('active', tourActive);
+    document.getElementById('tour-icon').textContent = tourActive ? '❚❚' : '▶';
+    if (tourActive) {
+      hideWalkHint();
+      if (currentView !== 'hall') setView('hall');
+      if (camZ <= CAM_MIN_Z + 2) { targetZ = CAM_MAX_Z; camZ = CAM_MAX_Z; }
+    }
+  }
+  document.getElementById('btn-tour').addEventListener('click', () => toggleTour());
+
+  function hideWalkHint() {
+    if (!walkHintHidden) {
+      walkHintHidden = true;
+      document.getElementById('walk-hint').classList.add('hide');
+    }
+  }
+
+  // Filter application
+  function applyFilters() {
+    const filtered = getFilteredSites();
+    matchIds = new Set(filtered.map(s => s.id));
+    matchCursor = 0;
+    const isFiltered = activeCategory !== 'ALL' || activeHost !== 'ALL' || searchQuery.trim().length > 0;
+    tickEls.forEach((el, i) => {
+      const m = matchIds.has(GALLERY_SITES[i].id);
+      el.classList.toggle('dim', !m);
+      el.classList.toggle('match', isFiltered && m);
+    });
+    const jumpBtn = document.getElementById('btn-next-match');
+    const galleryMatches = GALLERY_SITES.filter(s => matchIds.has(s.id)).length;
+    jumpBtn.textContent = isFiltered ? `Next (${galleryMatches})` : `Jump 99`;
+    if (currentView === 'grid') renderGrid();
+    updatePlaqueFilterVisuals();
+  }
+
+  document.getElementById('btn-next-match').addEventListener('click', () => {
+    const matches = GALLERY_SITES.filter(s => matchIds.has(s.id));
+    if (!matches.length) { showToast('No matching plaques'); return; }
+    if (currentView !== 'hall') setView('hall');
+    const site = matches[matchCursor % matches.length];
+    matchCursor++;
+    focusExhibit(site.id - 1, false);
+  });
+
+  // =========================================================
+  // THREE.JS CORRIDOR + INSTANCED GLASS PLAQUES
+  // =========================================================
+  let scene, camera, renderer, raycaster;
+  let plaqueBackingInst, plaqueGlassInst, plaqueAccentInst, plaqueMountInst;
+  let plaquePositions = [];
+  let astrolabeA, astrolabeB, dustPoints;
+  let updatePlaqueFilterVisuals = () => {};
+
+  function getPlaqueTransform(i) {
+    const side = i % 2 === 0 ? -1 : 1; // Left (-1) / Right (+1)
+    const z = FIRST_PLAQUE_Z - i * BAY_SPACING;
+    const x = side * PLAQUE_X;
+    const y = PLAQUE_Y;
+    // Gently angle plaques toward the walking viewer (slight museum toe-in)
+    const rotY = side === -1 ? Math.PI * 0.42 : -Math.PI * 0.42;
+    return { x, y, z, side, rotY };
+  }
+
+  function focusExhibit(i, keepOverlay) {
+    if (i < 0 || i >= GALLERY_SITES.length) return;
+    const site = GALLERY_SITES[i];
+    const t = getPlaqueTransform(i);
+    if (!keepOverlay) {
+      if (currentView !== 'hall') setView('hall');
+      toggleTour(false);
+      hideWalkHint();
+      // Position camera cleanly opposite the plaque
+      targetZ = Math.min(CAM_MAX_Z, Math.max(CAM_MIN_Z, t.z + 3.6));
+      targetX = t.side * -0.95;
+      targetYaw = t.side === -1 ? 0.56 : -0.56;
+      targetPitch = 0.03;
+    }
+    openDossier(site);
+  }
+
+  // Procedural Floor Tile Texture (obsidian slate + hairline brass grid)
+  function createFloorTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0e0d0c';
+    ctx.fillRect(0, 0, 512, 512);
+    // Subtle stone grain
+    for (let i = 0; i < 4200; i++) {
+      const a = Math.random() * 0.035;
+      ctx.fillStyle = Math.random() > 0.5 ? `rgba(242,236,225,${a})` : `rgba(0,0,0,${a * 2})`;
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 3, 2);
+    }
+    // Slab seams
+    ctx.strokeStyle = 'rgba(201,169,110,0.16)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, 510, 510);
+    ctx.strokeStyle = 'rgba(242,236,225,0.06)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(256, 0); ctx.lineTo(256, 512);
+    ctx.moveTo(0, 256); ctx.lineTo(512, 256);
+    ctx.stroke();
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(4, 92);
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  // Procedural Single-Atlas Texture for all 99 crisp museum glass plaques (10x10 cells)
+  function createPlaqueAtlas() {
+    const cols = 10, rows = 10;
+    const cw = 384, ch = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = cols * cw;
+    canvas.height = rows * ch;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#0e0d0c';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    function wrapText(text, x, y, maxW, lineH, maxLines) {
+      const words = text.split(' ');
+      let line = '';
+      let lines = 0;
+      for (let n = 0; n < words.length; n++) {
+        const test = line ? line + ' ' + words[n] : words[n];
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, y + lines * lineH);
+          lines++;
+          line = words[n];
+          if (lines >= maxLines - 1) break;
+        } else {
+          line = test;
+        }
+      }
+      if (lines < maxLines) {
+        let out = line;
+        while (ctx.measureText(out).width > maxW && out.length > 3) {
+          out = out.slice(0, -2) + '…';
+        }
+        ctx.fillText(out, x, y + lines * lineH);
+      }
+    }
+
+    GALLERY_SITES.forEach((s, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const ox = col * cw;
+      const oy = row * ch;
+      const accent = getCatColor(s.c);
+
+      // Smoked glass gradient backing
+      const grad = ctx.createLinearGradient(ox, oy, ox + cw, oy + ch);
+      grad.addColorStop(0, '#191714');
+      grad.addColorStop(1, '#0d0c0a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(ox + 2, oy + 2, cw - 4, ch - 4);
+
+      // Inner ivory museum border
+      ctx.strokeStyle = 'rgba(242, 236, 225, 0.22)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(ox + 12, oy + 12, cw - 24, ch - 24);
+
+      // Category accent top strip
+      ctx.fillStyle = accent;
+      ctx.fillRect(ox + 12, oy + 12, cw - 24, 6);
+
+      // Subtle diagonal glass sheen
+      const sheen = ctx.createLinearGradient(ox, oy, ox + cw * 0.7, oy + ch * 0.7);
+      sheen.addColorStop(0, 'rgba(242,236,225,0.08)');
+      sheen.addColorStop(0.5, 'rgba(242,236,225,0.01)');
+      sheen.addColorStop(1, 'transparent');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(ox + 12, oy + 18, cw - 24, ch - 30);
+
+      // Catalog Number + Day
+      ctx.font = '600 22px "JetBrains Mono", monospace';
+      ctx.fillStyle = accent;
+      ctx.fillText(`#${pad3(s.id)}`, ox + 28, oy + 54);
+      ctx.font = '500 14px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(242,236,225,0.58)';
+      ctx.fillText(`DAY ${s.d}`, ox + 100, oy + 53);
+
+      // Host badge pill top-right
+      const hostShort = s.h === 'GitHub Pages' ? 'GH PAGES' : s.h.toUpperCase();
+      ctx.font = '600 12px "JetBrains Mono", monospace';
+      const hw = ctx.measureText(hostShort).width + 18;
+      ctx.fillStyle = 'rgba(242,236,225,0.08)';
+      ctx.fillRect(ox + cw - 28 - hw, oy + 34, hw, 24);
+      ctx.strokeStyle = 'rgba(242,236,225,0.28)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(ox + cw - 28 - hw, oy + 34, hw, 24);
+      ctx.fillStyle = '#f2ece1';
+      ctx.fillText(hostShort, ox + cw - 19 - hw, oy + 50);
+
+      // Title
+      ctx.font = '700 27px "Space Grotesk", sans-serif';
+      ctx.fillStyle = '#f2ece1';
+      wrapText(s.n, ox + 28, oy + 98, cw - 56, 31, 2);
+
+      // Category label
+      ctx.font = '500 13px "JetBrains Mono", monospace';
+      ctx.fillStyle = accent;
+      ctx.fillText(s.c.toUpperCase(), ox + 28, oy + 174);
+
+      // Hairline divider
+      ctx.fillStyle = 'rgba(242,236,225,0.16)';
+      ctx.fillRect(ox + 28, oy + 188, cw - 56, 1);
+
+      // Footer stack / size / live status
+      ctx.font = '400 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(242,236,225,0.68)';
+      const stShort = s.st.length > 28 ? s.st.slice(0, 27) + '…' : s.st;
+      ctx.fillText(stShort, ox + 28, oy + 216);
+
+      // Live dot bottom right
+      ctx.fillStyle = '#7ec88a';
+      ctx.beginPath();
+      ctx.arc(ox + cw - 34, oy + 212, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.anisotropy = 4;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  // Build #100 Finale Oculus Texture
+  function createOculusTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(256, 256, 20, 256, 256, 250);
+    g.addColorStop(0, '#f2ece1');
+    g.addColorStop(0.55, '#dfd2bc');
+    g.addColorStop(0.88, '#9b8358');
+    g.addColorStop(1, '#1a1612');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(256, 256, 252, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#0c0b0a';
+    ctx.textAlign = 'center';
+    ctx.font = '800 112px "Syne", sans-serif';
+    ctx.fillText('100', 256, 265);
+    ctx.font = '600 22px "JetBrains Mono", monospace';
+    ctx.fillText('SEASON 3 FINALE', 256, 318);
+    ctx.font = '500 16px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#3a3123';
+    ctx.fillText('DAY 30 · GEMINI HELIUM', 256, 352);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function initThree() {
+    const canvas = document.getElementById('hall-canvas');
+    if (typeof THREE === 'undefined') {
+      document.getElementById('webgl-fallback').classList.add('show');
+      return false;
+    }
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      document.getElementById('webgl-fallback').classList.add('show');
+      return false;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0c0b0a);
+    scene.fog = new THREE.FogExp2(0x0e0d0b, 0.0145);
+
+    camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 140);
+    camera.position.set(0, 2.55, camZ);
+    raycaster = new THREE.Raycaster();
+
+    // Lighting — obsidian & warm ivory architectural museum glow
+    const hemi = new THREE.HemisphereLight(0xf5eee2, 0x1a1714, 0.72);
+    scene.add(hemi);
+
+    const keyDir = new THREE.DirectionalLight(0xfff1d6, 0.75);
+    keyDir.position.set(2, 12, 8);
+    scene.add(keyDir);
+
+    // Moving warm museum light pool following the camera down the vaulted hall
+    const followLight = new THREE.PointLight(0xf7e7c8, 1.85, 38, 1.4);
+    followLight.position.set(0, 6.2, camZ - 8);
+    scene.add(followLight);
+
+    const oculusLight = new THREE.PointLight(0xe4c78d, 2.6, 50, 1.3);
+    oculusLight.position.set(0, 4.4, OCULUS_Z + 5);
+    scene.add(oculusLight);
+
+    const totalLen = Math.abs(OCULUS_Z) + 18;
+    const centerZ = (10 + OCULUS_Z) / 2;
+
+    // Honed Obsidian Floor
+    const floorMat = new THREE.MeshStandardMaterial({
+      map: createFloorTexture(),
+      roughness: 0.24,
+      metalness: 0.45
+    });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(HALL_HALF_W * 2 + 2, totalLen), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(0, 0, centerZ);
+    scene.add(floor);
+
+    // Inlaid Brass Centerline Runner
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xc9a96e, metalness: 0.85, roughness: 0.28 });
+    const runnerLeft = new THREE.Mesh(new THREE.PlaneGeometry(0.06, totalLen), brassMat);
+    runnerLeft.rotation.x = -Math.PI / 2;
+    runnerLeft.position.set(-0.7, 0.012, centerZ);
+    scene.add(runnerLeft);
+    const runnerRight = runnerLeft.clone();
+    runnerRight.position.x = 0.7;
+    scene.add(runnerRight);
+
+    // Obsidian Side Walls
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x13110f, roughness: 0.62, metalness: 0.2 });
+    const wallGeo = new THREE.PlaneGeometry(totalLen, 5.2);
+    const leftWall = new THREE.Mesh(wallGeo, wallMat);
+    leftWall.rotation.y = Math.PI / 2;
+    leftWall.position.set(-HALL_HALF_W, 2.6, centerZ);
+    scene.add(leftWall);
+    const rightWall = new THREE.Mesh(wallGeo, wallMat);
+    rightWall.rotation.y = -Math.PI / 2;
+    rightWall.position.set(HALL_HALF_W, 2.6, centerZ);
+    scene.add(rightWall);
+
+    // Ivory Marble Barrel Vault Ceiling
+    const vaultMat = new THREE.MeshStandardMaterial({
+      color: 0xe6dfd2,
+      roughness: 0.82,
+      metalness: 0.04,
+      side: THREE.BackSide
+    });
+    const vaultGeo = new THREE.CylinderGeometry(HALL_HALF_W, HALL_HALF_W, totalLen, 28, 1, true, -Math.PI * 0.5, Math.PI);
+    vaultGeo.rotateX(Math.PI / 2);
+    const vault = new THREE.Mesh(vaultGeo, vaultMat);
+    vault.scale.set(1, 0.68, 1);
+    vault.position.set(0, 4.9, centerZ);
+    scene.add(vault);
+
+    // Architectural Skylight Strip along vault apex
+    const skyStripMat = new THREE.MeshBasicMaterial({ color: 0xf4ede0, transparent: true, opacity: 0.82 });
+    const skyStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.45, totalLen), skyStripMat);
+    skyStrip.rotation.x = Math.PI / 2;
+    skyStrip.position.set(0, 9.32, centerZ);
+    scene.add(skyStrip);
+
+    // Instanced Vaulted Arch Ribs (obsidian-ivory rhythm down the corridor)
+    const archCount = Math.floor(totalLen / 6.0);
+    const ribGeo = new THREE.TorusGeometry(HALL_HALF_W - 0.06, 0.14, 8, 28, Math.PI);
+    const ribMat = new THREE.MeshStandardMaterial({ color: 0xf0e9dc, roughness: 0.55, metalness: 0.08 });
+    const ribInst = new THREE.InstancedMesh(ribGeo, ribMat, archCount);
+    const trimGeo = new THREE.TorusGeometry(HALL_HALF_W - 0.21, 0.025, 6, 28, Math.PI);
+    const trimInst = new THREE.InstancedMesh(trimGeo, brassMat, archCount);
+    const dummy = new THREE.Object3D();
+    for (let i = 0; i < archCount; i++) {
+      const z = 8 - i * 6.0;
+      dummy.position.set(0, 4.9, z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(1, 0.68, 1);
+      dummy.updateMatrix();
+      ribInst.setMatrixAt(i, dummy.matrix);
+      trimInst.setMatrixAt(i, dummy.matrix);
+    }
+    ribInst.instanceMatrix.needsUpdate = true;
+    trimInst.instanceMatrix.needsUpdate = true;
+    scene.add(ribInst, trimInst);
+
+    // Side Plinth Baseboards (ivory stone trim)
+    const plinthGeo = new THREE.BoxGeometry(0.32, 0.48, totalLen);
+    const plinthMat = new THREE.MeshStandardMaterial({ color: 0xd8cfc0, roughness: 0.65 });
+    const pL = new THREE.Mesh(plinthGeo, plinthMat);
+    pL.position.set(-HALL_HALF_W + 0.16, 0.24, centerZ);
+    scene.add(pL);
+    const pR = pL.clone();
+    pR.position.x = HALL_HALF_W - 0.16;
+    scene.add(pR);
+
+    // =========================================================
+    // 99 INSTANCED GLASS PLAQUES
+    // =========================================================
+    const count = GALLERY_SITES.length; // 99
+    const backingGeo = new THREE.BoxGeometry(PLAQUE_W + 0.14, PLAQUE_H + 0.14, 0.08);
+    const backingMat = new THREE.MeshStandardMaterial({ color: 0x161412, roughness: 0.3, metalness: 0.72 });
+    plaqueBackingInst = new THREE.InstancedMesh(backingGeo, backingMat, count);
+
+    const glassGeo = new THREE.BoxGeometry(PLAQUE_W + 0.28, PLAQUE_H + 0.28, 0.03);
+    const glassMat = new THREE.MeshStandardMaterial({
+      color: 0xeae3d5,
+      transparent: true,
+      opacity: 0.12,
+      roughness: 0.08,
+      metalness: 0.6
+    });
+    plaqueGlassInst = new THREE.InstancedMesh(glassGeo, glassMat, count);
+
+    const accentGeo = new THREE.BoxGeometry(PLAQUE_W + 0.18, 0.045, 0.1);
+    const accentMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    plaqueAccentInst = new THREE.InstancedMesh(accentGeo, accentMat, count);
+
+    const mountGeo = new THREE.BoxGeometry(1.1, 0.12, 0.12);
+    plaqueMountInst = new THREE.InstancedMesh(mountGeo, brassMat, count);
+
+    // Single merged BufferGeometry for all 99 plaque label faces (1 draw call!)
+    const atlasTex = createPlaqueAtlas();
+    const faceMat = new THREE.MeshBasicMaterial({ map: atlasTex, transparent: true, opacity: 1.0 });
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+    const cols = 10, rows = 10;
+
+    plaquePositions = [];
+    const colorTmp = new THREE.Color();
+
+    for (let i = 0; i < count; i++) {
+      const s = GALLERY_SITES[i];
+      const t = getPlaqueTransform(i);
+      plaquePositions.push(t);
+
+      // Backing
+      dummy.position.set(t.x, t.y, t.z);
+      dummy.rotation.set(0, t.rotY, 0);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      plaqueBackingInst.setMatrixAt(i, dummy.matrix);
+
+      // Glass halo slab
+      dummy.position.set(t.x + (t.side === -1 ? 0.05 : -0.05), t.y, t.z + 0.02);
+      dummy.updateMatrix();
+      plaqueGlassInst.setMatrixAt(i, dummy.matrix);
+
+      // Category accent light bar along bottom edge
+      dummy.position.set(t.x, t.y - PLAQUE_H / 2 - 0.1, t.z);
+      dummy.updateMatrix();
+      plaqueAccentInst.setMatrixAt(i, dummy.matrix);
+      colorTmp.set(getCatColor(s.c));
+      plaqueAccentInst.setColorAt(i, colorTmp);
+
+      // Brass standoff mount connecting plaque to wall
+      dummy.position.set(t.side * (HALL_HALF_W - 0.55), t.y, t.z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.updateMatrix();
+      plaqueMountInst.setMatrixAt(i, dummy.matrix);
+
+      // Merged face quad positioned 0.065m in front of backing center
+      const faceGeom = new THREE.PlaneGeometry(PLAQUE_W, PLAQUE_H);
+      const qMatrix = new THREE.Matrix4();
+      const quat = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, t.rotY, 0));
+      const normal = new THREE.Vector3(0, 0, 1).applyQuaternion(quat).multiplyScalar(0.068);
+      qMatrix.compose(
+        new THREE.Vector3(t.x + normal.x, t.y + normal.y, t.z + normal.z),
+        quat,
+        new THREE.Vector3(1, 1, 1)
+      );
+      faceGeom.applyMatrix4(qMatrix);
+
+      const posAttr = faceGeom.attributes.position;
+      const baseVertex = i * 4;
+      for (let v = 0; v < 4; v++) {
+        positions.push(posAttr.getX(v), posAttr.getY(v), posAttr.getZ(v));
+      }
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const u0 = col / cols;
+      const u1 = (col + 1) / cols;
+      const v1 = 1 - row / rows;
+      const v0 = 1 - (row + 1) / rows;
+      // PlaneGeometry vertex order: top-left, top-right, bottom-left, bottom-right
+      uvs.push(u0, v1, u1, v1, u0, v0, u1, v0);
+      indices.push(baseVertex, baseVertex + 2, baseVertex + 1, baseVertex + 2, baseVertex + 3, baseVertex + 1);
+      faceGeom.dispose();
+    }
+
+    plaqueBackingInst.instanceMatrix.needsUpdate = true;
+    plaqueGlassInst.instanceMatrix.needsUpdate = true;
+    plaqueAccentInst.instanceMatrix.needsUpdate = true;
+    if (plaqueAccentInst.instanceColor) plaqueAccentInst.instanceColor.needsUpdate = true;
+    plaqueMountInst.instanceMatrix.needsUpdate = true;
+
+    scene.add(plaqueMountInst, plaqueBackingInst, plaqueGlassInst, plaqueAccentInst);
+
+    const mergedFaces = new THREE.BufferGeometry();
+    mergedFaces.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    mergedFaces.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    mergedFaces.setIndex(indices);
+    const facesMesh = new THREE.Mesh(mergedFaces, faceMat);
+    scene.add(facesMesh);
+
+    // Filter visual updater (scales/dims non-matching plaques in real time!)
+    updatePlaqueFilterVisuals = () => {
+      const colTmp = new THREE.Color();
+      for (let i = 0; i < count; i++) {
+        const s = GALLERY_SITES[i];
+        const t = plaquePositions[i];
+        const match = matchIds.has(s.id);
+        const sc = match ? 1.0 : 0.72;
+        dummy.position.set(t.x, t.y, t.z);
+        dummy.rotation.set(0, t.rotY, 0);
+        dummy.scale.set(sc, sc, sc);
+        dummy.updateMatrix();
+        plaqueBackingInst.setMatrixAt(i, dummy.matrix);
+
+        dummy.position.set(t.x, t.y - PLAQUE_H / 2 * sc - 0.1, t.z);
+        dummy.updateMatrix();
+        plaqueAccentInst.setMatrixAt(i, dummy.matrix);
+
+        colTmp.set(match ? getCatColor(s.c) : '#2a2622');
+        plaqueAccentInst.setColorAt(i, colTmp);
+      }
+      plaqueBackingInst.instanceMatrix.needsUpdate = true;
+      plaqueAccentInst.instanceMatrix.needsUpdate = true;
+      if (plaqueAccentInst.instanceColor) plaqueAccentInst.instanceColor.needsUpdate = true;
+    };
+
+    // #100 Finale End Wall & Glowing Brass Oculus
+    const endWall = new THREE.Mesh(new THREE.PlaneGeometry(HALL_HALF_W * 2 + 2, 11), wallMat);
+    endWall.position.set(0, 5.2, OCULUS_Z - 0.5);
+    scene.add(endWall);
+
+    const oculus = new THREE.Mesh(
+      new THREE.CircleGeometry(3.2, 64),
+      new THREE.MeshBasicMaterial({ map: createOculusTexture() })
+    );
+    oculus.position.set(0, 3.8, OCULUS_Z);
+    scene.add(oculus);
+
+    astrolabeA = new THREE.Mesh(new THREE.TorusGeometry(3.75, 0.055, 10, 64), brassMat);
+    astrolabeA.position.set(0, 3.8, OCULUS_Z + 0.15);
+    scene.add(astrolabeA);
+
+    astrolabeB = new THREE.Mesh(new THREE.TorusGeometry(4.25, 0.03, 8, 64), new THREE.MeshStandardMaterial({ color: 0xf2ece1, metalness: 0.4, roughness: 0.4 }));
+    astrolabeB.position.set(0, 3.8, OCULUS_Z + 0.25);
+    scene.add(astrolabeB);
+
+    // Floating Golden Dust Motes
+    const dustCount = 650;
+    const dustPos = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      dustPos[i * 3] = (Math.random() - 0.5) * (HALL_HALF_W * 1.7);
+      dustPos[i * 3 + 1] = 0.6 + Math.random() * 7.6;
+      dustPos[i * 3 + 2] = OCULUS_Z + Math.random() * (totalLen - 8);
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+    dustPoints = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+      color: 0xe8d7b4,
+      size: 0.075,
+      transparent: true,
+      opacity: 0.55
+    }));
+    scene.add(dustPoints);
+
+    // Resize listener
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animation loop
+    let lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (currentView === 'hall') {
+        // Keyboard walking
+        const speed = 13.5 * dt;
+        if (keys['KeyW'] || keys['ArrowUp']) { targetZ -= speed; hideWalkHint(); toggleTour(false); }
+        if (keys['KeyS'] || keys['ArrowDown']) { targetZ += speed; hideWalkHint(); toggleTour(false); }
+        if (keys['KeyA'] || keys['ArrowLeft']) { targetX = Math.max(-2.6, targetX - 4.2 * dt); hideWalkHint(); }
+        if (keys['KeyD'] || keys['ArrowRight']) { targetX = Math.min(2.6, targetX + 4.2 * dt); hideWalkHint(); }
+
+        if (tourActive) {
+          targetZ -= 4.2 * dt;
+          targetX = Math.sin(now * 0.0005) * 0.8;
+          targetYaw = Math.sin(now * 0.00075) * 0.24;
+          targetPitch = 0.02;
+          if (targetZ <= CAM_MIN_Z + 1) {
+            toggleTour(false);
+            openDossier(FINALE_SITE);
+          }
+        }
+      }
+
+      targetZ = Math.max(CAM_MIN_Z, Math.min(CAM_MAX_Z, targetZ));
+      const lerp = 1 - Math.exp(-7.5 * dt);
+      camZ += (targetZ - camZ) * lerp;
+      camX += (targetX - camX) * lerp;
+      yaw += (targetYaw - yaw) * lerp;
+      pitch += (targetPitch - pitch) * lerp;
+
+      camera.position.set(camX, 2.55, camZ);
+      camera.rotation.order = 'YXZ';
+      camera.rotation.y = yaw;
+      camera.rotation.x = pitch;
+
+      followLight.position.set(camX, 6.2, camZ - 7);
+
+      if (astrolabeA) astrolabeA.rotation.z = now * 0.00018;
+      if (astrolabeB) { astrolabeB.rotation.x = Math.sin(now * 0.00025) * 0.24; astrolabeB.rotation.y = now * 0.00012; }
+      if (dustPoints) dustPoints.position.y = Math.sin(now * 0.0003) * 0.14;
+
+      // Update scrubber needle & readout
+      const progress = Math.max(0, Math.min(1, (CAM_MAX_Z - camZ) / (CAM_MAX_Z - CAM_MIN_Z)));
+      document.getElementById('rail-needle').style.left = (progress * 100).toFixed(2) + '%';
+      const approxIdx = Math.max(1, Math.min(100, Math.round(progress * 99) + 1));
+      document.getElementById('pos-readout').textContent = `#${pad3(approxIdx)} / 100`;
+      document.getElementById('rail-wrap').setAttribute('aria-valuenow', String(approxIdx));
+
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+    return true;
+  }
+
+  // =========================================================
+  // INPUT HANDLERS (Wheel, Drag Look, Raycast Click, Scrubber)
+  // =========================================================
+  const canvasEl = document.getElementById('hall-canvas');
+
+  window.addEventListener('wheel', e => {
+    if (currentView !== 'hall') return;
+    if (e.target.closest('#dossier') || e.target.closest('.filter-bar')) return;
+    e.preventDefault();
+    hideWalkHint();
+    toggleTour(false);
+    targetZ += e.deltaY * 0.022;
+  }, { passive: false });
+
+  canvasEl.addEventListener('pointerdown', e => {
+    isDragging = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragMoved = 0;
+  });
+  window.addEventListener('pointermove', e => {
+    if (isDragging && currentView === 'hall') {
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      dragMoved += Math.abs(dx) + Math.abs(dy);
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      if (e.pointerType === 'touch') {
+        targetZ += dy * 0.065;
+        targetYaw = Math.max(-0.95, Math.min(0.95, targetYaw + dx * 0.004));
+      } else {
+        targetYaw = Math.max(-0.95, Math.min(0.95, targetYaw + dx * 0.0032));
+        targetPitch = Math.max(-0.35, Math.min(0.35, targetPitch + dy * 0.0024));
+      }
+      if (dragMoved > 6) { hideWalkHint(); toggleTour(false); }
+    } else if (currentView === 'hall' && raycaster && plaqueBackingInst && camera) {
+      const rect = canvasEl.getBoundingClientRect();
+      const mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const my = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera({ x: mx, y: my }, camera);
+      const hits = raycaster.intersectObject(plaqueBackingInst, false);
+      if (hits.length && hits[0].distance < 32) {
+        const idx = hits[0].instanceId;
+        if (idx !== hoveredIdx) {
+          hoveredIdx = idx;
+          const s = GALLERY_SITES[idx];
+          document.getElementById('hr-id').textContent = `#${pad3(s.id)}`;
+          document.getElementById('hr-name').textContent = s.n;
+          document.getElementById('hr-host').textContent = s.h;
+          document.getElementById('hover-readout').classList.add('show');
+          canvasEl.classList.add('pointer-plaque');
+        }
+      } else if (hoveredIdx !== -1) {
+        hoveredIdx = -1;
+        document.getElementById('hover-readout').classList.remove('show');
+        canvasEl.classList.remove('pointer-plaque');
+      }
+    }
+  });
+  window.addEventListener('pointerup', e => {
+    if (isDragging && dragMoved < 7 && currentView === 'hall' && raycaster && plaqueBackingInst) {
+      const rect = canvasEl.getBoundingClientRect();
+      const mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const my = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera({ x: mx, y: my }, camera);
+      const hits = raycaster.intersectObject(plaqueBackingInst, false);
+      if (hits.length && hits[0].distance < 48) {
+        focusExhibit(hits[0].instanceId, false);
+      }
+    }
+    isDragging = false;
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    keys[e.code] = true;
+    if (e.code === 'Escape') closeDossier();
+    if (e.code === 'Space' && currentView === 'hall') { e.preventDefault(); toggleTour(); }
+  });
+  window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+  // Step buttons
+  document.getElementById('btn-step-fwd').addEventListener('click', () => {
+    hideWalkHint(); toggleTour(false);
+    targetZ = Math.max(CAM_MIN_Z, targetZ - BAY_SPACING * 2);
+  });
+  document.getElementById('btn-step-back').addEventListener('click', () => {
+    hideWalkHint(); toggleTour(false);
+    targetZ = Math.min(CAM_MAX_Z, targetZ + BAY_SPACING * 2);
+  });
+
+  // Scrubber rail drag
+  const railWrap = document.getElementById('rail-wrap');
+  let railDrag = false;
+  function scrubTo(clientX) {
+    const r = railWrap.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+    targetZ = CAM_MAX_Z - frac * (CAM_MAX_Z - CAM_MIN_Z);
+    targetX = 0;
+    targetYaw = 0;
+    hideWalkHint();
+    toggleTour(false);
+  }
+  railWrap.addEventListener('pointerdown', e => { railDrag = true; railWrap.setPointerCapture(e.pointerId); scrubTo(e.clientX); });
+  railWrap.addEventListener('pointermove', e => { if (railDrag) scrubTo(e.clientX); });
+  railWrap.addEventListener('pointerup', () => { railDrag = false; });
+
+  // Boot
+  renderLogs();
+  applyFilters();
+  initThree();
+})();
+</script>
+</body>
+</html>
