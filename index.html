@@ -1055,6 +1055,248 @@
   }
   #webgl-fallback.show { display: grid; }
 
+  /* =========================================================
+     PROXIMITY LIVE CRT TV OVERLAY (Projected onto 3D plaques)
+     ========================================================= */
+  #tv-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .crt-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 720px;
+    height: 477px;
+    transform-origin: 0 0;
+    display: none;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .crt-slot.visible { display: block; }
+  .crt-bezel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 12px 12px 14px;
+    border-radius: 18px;
+    background: linear-gradient(155deg, #24201b 0%, #0e0d0b 55%, #1c1813 100%);
+    border: 3px solid rgba(201, 169, 110, 0.72);
+    box-shadow: 0 0 0 2px #090807, 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 240, 210, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .crt-slot.state-on .crt-bezel,
+  .crt-slot.state-booting .crt-bezel {
+    pointer-events: auto;
+  }
+  .crt-topbar {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 6px 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ivory-dim);
+    flex-shrink: 0;
+  }
+  .crt-ch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .crt-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #555;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(0,0,0,0.6);
+  }
+  .crt-slot.state-booting .crt-led {
+    background: #f5b82e;
+    box-shadow: 0 0 10px #f5b82e;
+  }
+  .crt-slot.state-on .crt-led {
+    background: #6ee7b7;
+    box-shadow: 0 0 10px #10b981;
+  }
+  .crt-slot.state-shutdown .crt-led {
+    background: #f43f5e;
+    box-shadow: 0 0 10px #f43f5e;
+  }
+  .crt-ch-label { color: var(--brass-bright); font-weight: 600; }
+  .crt-ch-name { color: var(--ivory); overflow: hidden; text-overflow: ellipsis; }
+  .crt-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .crt-btn {
+    appearance: none;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(201, 169, 110, 0.45);
+    background: rgba(201, 169, 110, 0.14);
+    color: var(--ivory);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .crt-btn:hover { background: rgba(201, 169, 110, 0.3); color: #fff; }
+  .crt-tube {
+    position: relative;
+    flex: 1;
+    border-radius: 12px;
+    background: #050504;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.85);
+  }
+  .crt-beam {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 50%;
+    background: #050504;
+    overflow: hidden;
+  }
+  .crt-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #0a0908;
+    display: block;
+    transition: opacity 0.22s ease;
+  }
+  .crt-slot.state-booting .crt-iframe,
+  .crt-slot.state-shutdown .crt-iframe {
+    opacity: 0.28;
+  }
+  .crt-static {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    image-rendering: pixelated;
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.18s linear;
+  }
+  .crt-rgb-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 18px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,0,90,0.32), rgba(0,255,210,0.28), rgba(255,230,110,0.28));
+    opacity: 0;
+    transform: translateY(-24px);
+    mix-blend-mode: screen;
+  }
+  .crt-scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px, transparent 1px, transparent 3px),
+      radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.58) 100%);
+  }
+  .crt-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #fff8e8;
+    opacity: 0;
+  }
+  .crt-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: #fffdf5;
+    box-shadow: 0 0 24px 8px rgba(242, 236, 225, 0.92), 0 0 48px 16px rgba(201, 169, 110, 0.6);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .crt-fallback-bars {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px;
+    background: linear-gradient(90deg, #b8b8b8 0 14.28%, #b8b800 14.28% 28.57%, #00b8b8 28.57% 42.85%, #00b800 42.85% 57.14%, #b800b8 57.14% 71.42%, #b80000 71.42% 85.71%, #0000b8 85.71% 100%);
+  }
+  .crt-fallback-bars.show { display: flex; }
+  .crt-fb-card {
+    background: rgba(12, 11, 10, 0.92);
+    border: 2px solid var(--brass);
+    border-radius: 12px;
+    padding: 22px 26px;
+    max-width: 440px;
+    color: var(--ivory);
+  }
+  .crt-fb-card h3 { font-family: var(--font-display); font-size: 22px; margin: 0 0 8px; }
+  .crt-fb-card p { font-size: 13px; color: var(--ivory-dim); margin: 0 0 16px; line-height: 1.45; }
+  .crt-fb-card a {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--brass);
+    color: #110d07;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .crt-osd {
+    position: fixed;
+    left: 50%;
+    bottom: calc(128px + var(--safe-bot));
+    transform: translateX(-50%);
+    z-index: 26;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(12, 11, 10, 0.88);
+    border: 1px solid var(--border-brass);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--ivory);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .crt-osd.show { display: inline-flex; }
+  .crt-osd i { width: 7px; height: 7px; border-radius: 50%; background: #6ee7b7; display: block; }
+  .crt-osd.boot i { background: #f5b82e; }
+  .crt-osd.off i { background: #f43f5e; }
+  @media (max-width: 680px) {
+    .crt-osd { bottom: calc(108px + var(--safe-bot)); font-size: 9.5px; }
+  }
+
   /* Responsive Tuning */
   @media (max-width: 900px) {
     .charts-two { grid-template-columns: 1fr; }
@@ -1092,6 +1334,9 @@
 <div id="hall-canvas-wrap">
   <canvas id="hall-canvas" aria-label="Walkable 3D obsidian-ivory vaulted hallway showcasing all 99 preceding autopilot websites as instanced glass plaques"></canvas>
 </div>
+<!-- Projected Proximity Live CRT TV Screens (max 2 active slots) -->
+<div id="tv-stage" aria-label="Proximity live website preview televisions"></div>
+<div id="crt-osd" class="crt-osd" aria-live="polite"><i></i><span id="crt-osd-text">TV STANDBY</span></div>
 <div class="vignette" aria-hidden="true"></div>
 
 <div id="webgl-fallback" role="alert">
@@ -1587,7 +1832,10 @@
     document.getElementById('view-grid').classList.toggle('active', view === 'grid');
     document.getElementById('view-logs').classList.toggle('active', view === 'logs');
     if (view === 'grid') renderGrid();
-    if (view !== 'hall' && tourActive) toggleTour(false);
+    if (view !== 'hall') {
+      if (tourActive) toggleTour(false);
+      hideAllCrtScreens();
+    }
   }
   document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 
@@ -1700,6 +1948,478 @@
   let plaquePositions = [];
   let astrolabeA, astrolabeB, dustPoints;
   let updatePlaqueFilterVisuals = () => {};
+  let updateCrtScreens = () => {};
+  let hideAllCrtScreens = () => {};
+
+  // =========================================================
+  // PROXIMITY LIVE CRT TV ENGINE (2 pooled perspective slots)
+  // Static glitch power-on when walking close, collapse power-off moving away
+  // =========================================================
+  const TV_SLOT_W = 720;
+  const TV_SLOT_H = 477; // Exact 3.2 : 2.12 plaque ratio
+  const TV_ON_DIST = 16.5;
+  const TV_OFF_DIST = 19.0;
+  const TV_BOOT_MS = 640;
+  const TV_OFF_MS = 520;
+  const TV_MAX_SLOTS = 2;
+  const TV_EMBED_OVERRIDE = {
+    1: 'https://1nc0gn30.github.io/subsea-cable-pulse/'
+  };
+  const TV_NO_EMBED = new Set([3, 33]); // #003 Netlify SAMEORIGIN, #033 Firebase 404
+
+  function getTvUrl(site) {
+    if (TV_EMBED_OVERRIDE[site.id]) return TV_EMBED_OVERRIDE[site.id];
+    return site.u;
+  }
+
+  function playTvAudio(kind) {
+    if (!audioOn || !audioCtx || audioCtx.state !== 'running') return;
+    try {
+      const now = audioCtx.currentTime;
+      // Short filtered static burst (degauss/tuning hiss or shutdown pop)
+      const len = Math.floor(audioCtx.sampleRate * (kind === 'on' ? 0.34 : 0.24));
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.frequency.setValueAtTime(kind === 'on' ? 2400 : 1200, now);
+      filt.Q.value = 1.6;
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.001, now);
+      ng.gain.linearRampToValueAtTime(kind === 'on' ? 0.14 : 0.11, now + 0.02);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + (kind === 'on' ? 0.32 : 0.22));
+      noise.connect(filt);
+      filt.connect(ng);
+      ng.connect(audioCtx.destination);
+      noise.start(now);
+
+      // CRT flyback tone (power-up sweep or power-down drop)
+      const osc = audioCtx.createOscillator();
+      osc.type = 'triangle';
+      const og = audioCtx.createGain();
+      if (kind === 'on') {
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(15700, now + 0.28);
+        og.gain.setValueAtTime(0.001, now);
+        og.gain.linearRampToValueAtTime(0.032, now + 0.05);
+        og.gain.exponentialRampToValueAtTime(0.0008, now + 0.32);
+      } else {
+        osc.frequency.setValueAtTime(9800, now);
+        osc.frequency.exponentialRampToValueAtTime(85, now + 0.26);
+        og.gain.setValueAtTime(0.03, now);
+        og.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+      }
+      osc.connect(og);
+      og.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    } catch (_) {}
+  }
+
+  // Exact 4-corner 2D projective homography -> CSS matrix3d()
+  function solveLinear8(A, b) {
+    const n = 8;
+    const M = A.map((row, i) => row.concat([b[i]]));
+    for (let i = 0; i < n; i++) {
+      let maxR = i;
+      for (let r = i + 1; r < n; r++) {
+        if (Math.abs(M[r][i]) > Math.abs(M[maxR][i])) maxR = r;
+      }
+      const tmp = M[i]; M[i] = M[maxR]; M[maxR] = tmp;
+      const piv = M[i][i];
+      if (Math.abs(piv) < 1e-10) return null;
+      for (let c = i; c <= n; c++) M[i][c] /= piv;
+      for (let r = 0; r < n; r++) {
+        if (r === i) continue;
+        const f = M[r][i];
+        for (let c = i; c <= n; c++) M[r][c] -= f * M[i][c];
+      }
+    }
+    return M.map(row => row[n]);
+  }
+
+  function cornersToMatrix3d(w, h, tl, tr, br, bl) {
+    const src = [[0, 0], [w, 0], [w, h], [0, h]];
+    const dst = [tl, tr, br, bl];
+    const A = [];
+    const b = [];
+    for (let i = 0; i < 4; i++) {
+      const [x, y] = src[i];
+      const [u, v] = dst[i];
+      A.push([x, y, 1, 0, 0, 0, -x * u, -y * u]);
+      b.push(u);
+      A.push([0, 0, 0, x, y, 1, -x * v, -y * v]);
+      b.push(v);
+    }
+    const p = solveLinear8(A, b);
+    if (!p) return null;
+    const [a, c, tx, d, e, ty, g, j] = p;
+    return `matrix3d(${a.toFixed(6)},${d.toFixed(6)},0,${g.toFixed(8)},${c.toFixed(6)},${e.toFixed(6)},0,${j.toFixed(8)},0,0,1,0,${tx.toFixed(3)},${ty.toFixed(3)},0,1)`;
+  }
+
+  function drawStaticNoise(canvas, intensity) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    const img = ctx.createImageData(w, h);
+    const d = img.data;
+    const tearY = Math.floor(Math.random() * h);
+    const tearH = 4 + Math.floor(Math.random() * 14);
+    for (let y = 0; y < h; y++) {
+      const inTear = y >= tearY && y < tearY + tearH;
+      const scanBoost = (y % 4 === 0) ? 1.18 : 0.88;
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * 4;
+        const n = Math.random();
+        const v = Math.min(255, Math.floor((n * n * 255 + (inTear ? 95 : 0)) * scanBoost * intensity));
+        d[idx] = v;
+        d[idx + 1] = Math.min(255, Math.floor(v * (inTear ? 0.92 : 0.97)));
+        d[idx + 2] = Math.min(255, Math.floor(v * (inTear ? 1.12 : 0.92)));
+        d[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function initCrtEngine() {
+    const stage = document.getElementById('tv-stage');
+    const osd = document.getElementById('crt-osd');
+    const osdText = document.getElementById('crt-osd-text');
+    const slots = [];
+
+    for (let k = 0; k < TV_MAX_SLOTS; k++) {
+      const el = document.createElement('div');
+      el.className = 'crt-slot';
+      el.innerHTML = `
+        <div class="crt-bezel">
+          <div class="crt-topbar">
+            <div class="crt-ch">
+              <span class="crt-led"></span>
+              <span class="crt-ch-label">CH ---</span>
+              <span class="crt-ch-name">STANDBY</span>
+            </div>
+            <div class="crt-actions">
+              <button type="button" class="crt-btn crt-dossier-btn">Info</button>
+              <a class="crt-btn crt-open-link" href="#" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            </div>
+          </div>
+          <div class="crt-tube">
+            <div class="crt-beam">
+              <iframe class="crt-iframe" title="Live website preview screen" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+              <div class="crt-fallback-bars">
+                <div class="crt-fb-card">
+                  <h3 class="crt-fb-title">Signal Locked</h3>
+                  <p class="crt-fb-msg">Open directly in a new tab to interact with this site.</p>
+                  <a class="crt-fb-link" href="#" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>
+                </div>
+              </div>
+              <canvas class="crt-static" width="160" height="106"></canvas>
+              <div class="crt-rgb-bar"></div>
+              <div class="crt-scanlines"></div>
+              <div class="crt-flash"></div>
+            </div>
+            <div class="crt-dot"></div>
+          </div>
+        </div>
+      `;
+      stage.appendChild(el);
+      const iframe = el.querySelector('.crt-iframe');
+      const slot = {
+        el,
+        beam: el.querySelector('.crt-beam'),
+        iframe,
+        fbBars: el.querySelector('.crt-fallback-bars'),
+        fbTitle: el.querySelector('.crt-fb-title'),
+        fbMsg: el.querySelector('.crt-fb-msg'),
+        fbLink: el.querySelector('.crt-fb-link'),
+        staticCanvas: el.querySelector('.crt-static'),
+        rgbBar: el.querySelector('.crt-rgb-bar'),
+        flash: el.querySelector('.crt-flash'),
+        dot: el.querySelector('.crt-dot'),
+        chLabel: el.querySelector('.crt-ch-label'),
+        chName: el.querySelector('.crt-ch-name'),
+        openLink: el.querySelector('.crt-open-link'),
+        dossierBtn: el.querySelector('.crt-dossier-btn'),
+        plaqueIdx: -1,
+        state: 'idle', // idle | booting | on | shutdown
+        stateStart: 0,
+        iframeLoaded: false,
+        nextGlitchAt: 0,
+        glitchUntil: 0,
+        lastStaticAt: 0
+      };
+      iframe.addEventListener('load', () => {
+        if (slot.plaqueIdx >= 0 && iframe.getAttribute('src') !== 'about:blank') {
+          slot.iframeLoaded = true;
+        }
+      });
+      slot.dossierBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (slot.plaqueIdx >= 0) openDossier(GALLERY_SITES[slot.plaqueIdx]);
+      });
+      slots.push(slot);
+    }
+
+    function startPowerOn(slot, idx, now) {
+      const s = GALLERY_SITES[idx];
+      slot.plaqueIdx = idx;
+      slot.state = 'booting';
+      slot.stateStart = now;
+      slot.iframeLoaded = false;
+      slot.nextGlitchAt = now + 4500 + Math.random() * 5000;
+      slot.glitchUntil = 0;
+      slot.chLabel.textContent = `CH ${pad3(s.id)}`;
+      slot.chName.textContent = s.n;
+      slot.openLink.href = s.u;
+      slot.el.className = 'crt-slot visible state-booting';
+      if (TV_NO_EMBED.has(s.id)) {
+        slot.iframe.style.display = 'none';
+        slot.iframe.src = 'about:blank';
+        slot.iframeLoaded = true;
+        slot.fbTitle.textContent = `#${pad3(s.id)} ${s.n}`;
+        slot.fbMsg.textContent = s.id === 3
+          ? 'Netlify SAMEORIGIN header blocks inline framing. Use the direct link to open it live.'
+          : 'This Firebase endpoint returned 404. Check the source repository or live link directly.';
+        slot.fbLink.href = s.id === 33 ? s.r : s.u;
+        slot.fbLink.textContent = s.id === 33 ? 'Open Repo ↗' : 'Open Live Site ↗';
+        slot.fbBars.classList.add('show');
+      } else {
+        slot.fbBars.classList.remove('show');
+        slot.iframe.style.display = 'block';
+        slot.iframe.src = getTvUrl(s);
+      }
+      playTvAudio('on');
+    }
+
+    function startPowerOff(slot, now) {
+      if (slot.state === 'idle' || slot.state === 'shutdown') return;
+      slot.state = 'shutdown';
+      slot.stateStart = now;
+      slot.el.className = 'crt-slot visible state-shutdown';
+      playTvAudio('off');
+    }
+
+    function resetSlot(slot) {
+      slot.state = 'idle';
+      slot.plaqueIdx = -1;
+      slot.iframeLoaded = false;
+      slot.iframe.src = 'about:blank';
+      slot.el.className = 'crt-slot';
+      slot.beam.style.transform = '';
+      slot.staticCanvas.style.opacity = '0';
+      slot.flash.style.opacity = '0';
+      slot.dot.style.opacity = '0';
+      slot.rgbBar.style.opacity = '0';
+    }
+
+    hideAllCrtScreens = () => {
+      slots.forEach(resetSlot);
+      osd.classList.remove('show');
+    };
+
+    const tmpCorner = new THREE.Vector3();
+    const tmpNormal = new THREE.Vector3();
+    const tmpToCam = new THREE.Vector3();
+    const tmpQuat = new THREE.Quaternion();
+    const tmpEuler = new THREE.Euler();
+
+    function projectPlaqueCorners(idx, vw, vh) {
+      const t = plaquePositions[idx];
+      if (!t) return null;
+      tmpEuler.set(0, t.rotY, 0);
+      tmpQuat.setFromEuler(tmpEuler);
+      tmpNormal.set(0, 0, 1).applyQuaternion(tmpQuat);
+      tmpToCam.set(camera.position.x - t.x, camera.position.y - t.y, camera.position.z - t.z).normalize();
+      if (tmpToCam.dot(tmpNormal) < 0.08) return null; // Back-facing or grazing
+
+      const hw = (PLAQUE_W + 0.12) * 0.5;
+      const hh = (PLAQUE_H + 0.12) * 0.5;
+      const offN = 0.082;
+      const localPts = [
+        [-hw, hh, offN],
+        [hw, hh, offN],
+        [hw, -hh, offN],
+        [-hw, -hh, offN]
+      ];
+      const out = [];
+      for (let i = 0; i < 4; i++) {
+        tmpCorner.set(localPts[i][0], localPts[i][1], localPts[i][2]).applyQuaternion(tmpQuat);
+        tmpCorner.x += t.x;
+        tmpCorner.y += t.y;
+        tmpCorner.z += t.z;
+        tmpCorner.project(camera);
+        if (tmpCorner.z < -1 || tmpCorner.z > 1) return null;
+        out.push([(tmpCorner.x * 0.5 + 0.5) * vw, (-tmpCorner.y * 0.5 + 0.5) * vh]);
+      }
+      // Reject wildly huge/clipped near-plane projections
+      const minX = Math.min(...out.map(p => p[0])), maxX = Math.max(...out.map(p => p[0]));
+      const minY = Math.min(...out.map(p => p[1])), maxY = Math.max(...out.map(p => p[1]));
+      if (maxX - minX > vw * 1.45 || maxY - minY > vh * 1.45) return null;
+      if (maxX < -60 || minX > vw + 60 || maxY < -60 || minY > vh + 60) return null;
+      return out;
+    }
+
+    updateCrtScreens = (now) => {
+      if (currentView !== 'hall' || !camera || !plaquePositions.length) {
+        if (slots.some(s => s.state !== 'idle')) hideAllCrtScreens();
+        return;
+      }
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+
+      // Score candidate visible plaques within proximity
+      const candidates = [];
+      for (let i = 0; i < plaquePositions.length; i++) {
+        const s = GALLERY_SITES[i];
+        if (!matchIds.has(s.id)) continue;
+        const t = plaquePositions[i];
+        const dx = t.x - camera.position.x;
+        const dy = t.y - camera.position.y;
+        const dz = t.z - camera.position.z;
+        const dist = Math.hypot(dx, dy, dz);
+        if (dist > TV_OFF_DIST || dist < 1.1) continue;
+        const dirDot = (dx * forward.x + dy * forward.y + dz * forward.z) / dist;
+        if (dirDot < 0.35) continue;
+        const corners = projectPlaqueCorners(i, vw, vh);
+        if (!corners) continue;
+        candidates.push({ idx: i, dist, score: dist - dirDot * 2.2, corners });
+      }
+      candidates.sort((a, b) => a.score - b.score);
+
+      const keepIdx = new Set();
+      // First retain already-active slots still within hysteresis TV_OFF_DIST
+      for (const slot of slots) {
+        if (slot.state === 'booting' || slot.state === 'on') {
+          const hit = candidates.find(c => c.idx === slot.plaqueIdx && c.dist <= TV_OFF_DIST);
+          if (hit) {
+            keepIdx.add(slot.plaqueIdx);
+          } else {
+            startPowerOff(slot, now);
+          }
+        }
+      }
+
+      // Assign idle slots to closest new plaques within TV_ON_DIST
+      for (const cand of candidates) {
+        if (keepIdx.size >= TV_MAX_SLOTS) break;
+        if (cand.dist > TV_ON_DIST || keepIdx.has(cand.idx)) continue;
+        const alreadyOff = slots.find(s => s.state === 'shutdown' && s.plaqueIdx === cand.idx);
+        if (alreadyOff) continue;
+        const freeSlot = slots.find(s => s.state === 'idle');
+        if (!freeSlot) break;
+        startPowerOn(freeSlot, cand.idx, now);
+        keepIdx.add(cand.idx);
+      }
+
+      // Animate & project each active slot
+      let primarySlot = null;
+      for (const slot of slots) {
+        if (slot.state === 'idle') continue;
+        const corners = projectPlaqueCorners(slot.plaqueIdx, vw, vh);
+        const age = now - slot.stateStart;
+
+        if (!corners && slot.state !== 'shutdown') {
+          startPowerOff(slot, now);
+        }
+        if (corners) {
+          const m = cornersToMatrix3d(TV_SLOT_W, TV_SLOT_H, corners[0], corners[1], corners[2], corners[3]);
+          if (m) slot.el.style.transform = m;
+        }
+
+        if (slot.state === 'booting') {
+          const p = Math.min(1, age / TV_BOOT_MS);
+          const sy = p < 0.25 ? 0.018 + (p / 0.25) * 0.05 : 0.068 + ((p - 0.25) / 0.75) * 0.932;
+          const sx = p < 0.14 ? 0.25 + (p / 0.14) * 0.75 : 1.0;
+          slot.beam.style.transform = `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+          slot.staticCanvas.style.opacity = String((1 - p * 0.25).toFixed(2));
+          slot.flash.style.opacity = String(Math.max(0, (1 - p * 2.2) * 0.88).toFixed(2));
+          slot.rgbBar.style.opacity = '0.9';
+          slot.rgbBar.style.transform = `translateY(${Math.round(((now * 0.65) % 460) - 20)}px)`;
+          if (now - slot.lastStaticAt > 48) {
+            drawStaticNoise(slot.staticCanvas, 1.0);
+            slot.lastStaticAt = now;
+          }
+          if (age >= TV_BOOT_MS && (slot.iframeLoaded || age >= 1700)) {
+            slot.state = 'on';
+            slot.stateStart = now;
+            slot.el.className = 'crt-slot visible state-on';
+            slot.beam.style.transform = 'scale(1, 1)';
+            slot.staticCanvas.style.opacity = '0';
+            slot.flash.style.opacity = '0';
+            slot.rgbBar.style.opacity = '0';
+          }
+        } else if (slot.state === 'on') {
+          slot.beam.style.transform = 'scale(1, 1)';
+          // Periodic subtle analog static glitch flicker
+          if (now >= slot.nextGlitchAt) {
+            slot.glitchUntil = now + 130 + Math.random() * 140;
+            slot.nextGlitchAt = now + 5200 + Math.random() * 6800;
+          }
+          if (now < slot.glitchUntil) {
+            slot.staticCanvas.style.opacity = '0.52';
+            slot.rgbBar.style.opacity = '0.68';
+            slot.rgbBar.style.transform = `translateY(${Math.round(Math.random() * 440)}px)`;
+            if (now - slot.lastStaticAt > 48) {
+              drawStaticNoise(slot.staticCanvas, 0.85);
+              slot.lastStaticAt = now;
+            }
+          } else {
+            slot.staticCanvas.style.opacity = '0';
+            slot.rgbBar.style.opacity = '0';
+          }
+          slot.flash.style.opacity = '0';
+          slot.dot.style.opacity = '0';
+        } else if (slot.state === 'shutdown') {
+          const p = Math.min(1, age / TV_OFF_MS);
+          if (p < 0.6) {
+            const k = p / 0.6;
+            const sy = Math.max(0.014, 1 - k * 0.986);
+            slot.beam.style.transform = `scale(1, ${sy.toFixed(3)})`;
+            slot.staticCanvas.style.opacity = String((0.92 * (1 - k * 0.35)).toFixed(2));
+            slot.flash.style.opacity = String((k * 0.72).toFixed(2));
+            slot.rgbBar.style.opacity = '0.85';
+            slot.rgbBar.style.transform = `translateY(${Math.round(Math.random() * 420)}px)`;
+            slot.dot.style.opacity = '0';
+            if (now - slot.lastStaticAt > 48) {
+              drawStaticNoise(slot.staticCanvas, 1.0);
+              slot.lastStaticAt = now;
+            }
+          } else {
+            const k = (p - 0.6) / 0.4;
+            const sx = Math.max(0.03, 1 - k * 0.97);
+            slot.beam.style.transform = `scale(${sx.toFixed(3)}, 0.014)`;
+            slot.staticCanvas.style.opacity = '0';
+            slot.rgbBar.style.opacity = '0';
+            slot.flash.style.opacity = String((1 - k).toFixed(2));
+            slot.dot.style.opacity = String(Math.max(0, 1 - k * 0.95).toFixed(2));
+            slot.dot.style.transform = `scale(${(1.2 - k * 0.85).toFixed(2)})`;
+          }
+          if (p >= 1) {
+            resetSlot(slot);
+            continue;
+          }
+        }
+        if (!primarySlot || slot.state === 'on') primarySlot = slot;
+      }
+
+      if (primarySlot && primarySlot.plaqueIdx >= 0) {
+        const s = GALLERY_SITES[primarySlot.plaqueIdx];
+        osd.classList.add('show');
+        osd.classList.toggle('boot', primarySlot.state === 'booting');
+        osd.classList.toggle('off', primarySlot.state === 'shutdown');
+        const label = primarySlot.state === 'booting' ? 'TUNING STATIC…' : (primarySlot.state === 'shutdown' ? 'POWERING OFF' : 'LIVE TV SIGNAL');
+        osdText.textContent = `CH ${pad3(s.id)} · ${s.n} — ${label}`;
+      } else {
+        osd.classList.remove('show');
+      }
+    };
+  }
 
   function getPlaqueTransform(i) {
     const side = i % 2 === 0 ? -1 : 1; // Left (-1) / Right (+1)
@@ -2222,6 +2942,8 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    initCrtEngine();
+
     // Animation loop
     let lastTime = performance.now();
     function animate(now) {
@@ -2275,6 +2997,7 @@
       document.getElementById('rail-wrap').setAttribute('aria-valuenow', String(approxIdx));
 
       renderer.render(scene, camera);
+      updateCrtScreens(now);
     }
     requestAnimationFrame(animate);
     return true;
