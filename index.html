@@ -2744,7 +2744,7 @@
     ctx.fillStyle = '#0e0d0c';
     ctx.fillRect(0, 0, 512, 512);
     // Subtle stone grain
-    for (let i = 0; i < 4200; i++) {
+    for (let i = 0; i < 360; i++) {
       const a = Math.random() * 0.035;
       ctx.fillStyle = Math.random() > 0.5 ? `rgba(242,236,225,${a})` : `rgba(0,0,0,${a * 2})`;
       ctx.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 3, 2);
@@ -3226,8 +3226,8 @@
 
     initCrtEngine();
 
-    // Adaptive animation loop (60fps on hardware GPUs; demand-rendered when idle on software rasterizers)
-    let dirtyFrames = 4;
+    // Adaptive animation loop (60fps on hardware GPUs; single-frame + demand-rendered on software rasterizers)
+    let dirtyFrames = isSoftwareGpu ? 1 : 4;
     const markDirty = () => { dirtyFrames = Math.max(dirtyFrames, 24); };
     ['wheel', 'pointerdown', 'pointermove', 'keydown', 'touchstart', 'resize', 'click'].forEach(ev =>
       window.addEventListener(ev, markDirty, { passive: true })
@@ -3430,11 +3430,14 @@
     sc.onerror = () => { document.getElementById('webgl-fallback').classList.add('show'); };
     document.body.appendChild(sc);
   }
-  const scheduleBoot = window.requestIdleCallback
-    ? () => window.requestIdleCallback(loadThreeAsync, { timeout: 1200 })
-    : () => setTimeout(loadThreeAsync, 40);
   if (deepOpen >= 1 && deepOpen <= 100) loadThreeAsync();
-  else requestAnimationFrame(() => requestAnimationFrame(scheduleBoot));
+  else {
+    let booted = false;
+    const bootOnce = () => { if (booted) return; booted = true; loadThreeAsync(); };
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, bootOnce, { passive: true, once: true }));
+    if (document.readyState === 'complete') setTimeout(bootOnce, 280);
+    else window.addEventListener('load', () => setTimeout(bootOnce, 280), { once: true });
+  }
 })();
 </script>
 </body>
